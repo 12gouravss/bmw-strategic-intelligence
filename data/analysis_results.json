@@ -1,0 +1,269 @@
+{
+  "opportunities": {
+    "type": "opportunities",
+    "items": [
+      {
+        "title": "Expanding Luxury EV Market in India",
+        "description": "BMW Group is seeing significant growth in luxury electric vehicle sales in India, driven by increasing consumer demand and supportive government policies.",
+        "impact_level": "High",
+        "confidence": 90,
+        "evidence": "Luxury EVs are expanding the market: BMW Group India CEO"
+      },
+      {
+        "title": "Strong Luxury Car Sales Growth in Kerala",
+        "description": "Despite its relatively small population, Kerala is experiencing robust growth in luxury car sales, presenting a strategic opportunity for BMW to capture this emerging market.",
+        "impact_level": "Medium",
+        "confidence": 85,
+        "evidence": "Kerala sees strong growth in luxury car sales despite small population"
+      },
+      {
+        "title": "Successful Launch of Neue Klasse Models",
+        "description": "The introduction of the new generation of BMW vehicles (Neue Klasse) has led to significant growth in European orders, indicating a successful market launch and potential for further expansion.",
+        "impact_level": "High",
+        "confidence": 95,
+        "evidence": "Successful market launch for Neue Klasse: BMW Group posts significant first-quarter growth in European new orders"
+      }
+    ],
+    "sources": [
+      {
+        "source": "google-news",
+        "title": "BMW bets on India growth, EV demand to power luxury market leadership - The Time",
+        "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPYjhBZUpybzdTSFhVeG9IVWI5Z25yZ0RoYTgzSEJIdTkyQUktaERpZW1RMGRSaGowaHI0dkhmZ01qVVJiWUY1MHhrbU9WNjU0dzJnVG5vSTcxQlBjRDBIYnNmQmRqNE1Zb0tkZzE1aGtmaXpGTEpqVlFhRzAzcGljWW1WTTB0WlBpUEF3YXlodVpBM2lpXy1MVFRNY1BNYWU4Mm45YWo1SmhDSVpBdG1SRGQyMFQySFVRQXE5a1JTeVl3VjJMXzZGV2JETFhsWGVfWXo2NE05bmc1TV9QN19pY1E1Vl9sUnNPYlHSAe8BQVVfeXFMTnBxeHJGcnVZUTBaa1JyRThTRVY3LTJQSjhrYUR1bWdJbjZUdzV2a094S0JPTTdlTFZyQi14clhMNkhCUXpnVXdNMFZaLXNzbVBjc0IxWEdDOHZJQm41U2RUM0dxY0hCWEdObWlnWXBUb1ZiaVFCTGlWQjRMTXNjdUVlNU1SQlA3cDdrcnFvWExjS3RTM3lOT1VVU0hlZkxEdmpId0lhUE5HQVJWQjJCUkhYcWpLVkUwNmpTT0x4eWF5UDZnNWFVeDZ3cmVzYXNaRjU3RDhIalY4bkpyYmMtdW1NcXczWjQxaFNrVlNDU1k?oc=5"
+      },
+      {
+        "source": "google-news",
+        "title": "‘Luxury EVs are expanding the market’: BMW Group India CEO on record 2025 sales ",
+        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZVNDbF9Ibm9TTGZEV0dlR19QSVNGZ2swb1g1WTZtbXllQkthdHM2MUxaMnJ0QnRUeEtvQ00yampiay1mVGFYNjJnT094WlRRY1JmX1VJX0tNa3BqWTJ3VDVaYTVua1RqRHBSVFNZWXB4aHFDT0ExZTlmbEFxNDcxNzg2WHcxaXRRR1VkYzY3NW5Wd0tUZXhuMGZHTkJnRjA1TWlIaFRDbTU1NU4ycGVvcUdEZVBpWkJpVUpIck1LVWg5R3NVNy03ZVM0a0dJd9IB0wFBVV95cUxQa0JZYmczMVpTd2plTzVXSHIxNVFLX3M0VGhHQXdURGhndlF4azlGVjNCWm9GV3d0TG0zNU5KdFBiMjczMlVtYXhUdFByUmJYZHo1ME1QOS1UZkc3TGxIbkFRYjcwdXQxWHNFUi13bmxlZzlKWGswaGs0anVPQy1YTU9LOG1JNmpoT2pmTVVqYjREQmR0Q21QZE5FVFNTZzl0Q21RcGJXT2MzRkNVYU5CTWFCZC1lQmFuVDNWdTRXNzZxeUhocl94aFdxMWxOODZsRWxv?oc=5"
+      },
+      {
+        "source": "bmw-official",
+        "title": "MINI Drives Success in 2023 with Sales Growth and Accelerated Electric Vehicle A",
+        "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxObXlveEhzYzZyVnlCRVNBTlhxTG1kVlh1ejIwWTQ1VzNELThfLXNNWTd0V1lsdksycXBIa1JJWFBfTXZnRzlNUE8xNjRvZTlleFNpLUlBdzhXRGhEWERDMnFFU3NLWnJYbExQS3U1MmxzZ1ZMenpVZHlzYlVCNzQzS3lXN3ZXbjNXWWZsck5NamdHSUxDQWp1alNCY2ZCQWxxRm4xZlNETm01NENpdHJ4Z2pucS1SbkpBTm02Uk1uUWZKR2huUzdBUEhSbEhyRTFVTGlFZXB5TlpxM2tpUzVrTUpsTnR3NWtaSTlSM1U3Y3QyMExDZkE?oc=5"
+      }
+    ]
+  },
+  "risks": {
+    "type": "risks",
+    "items": [
+      {
+        "title": "Declining Chinese Market Demand",
+        "category": "Market",
+        "severity": "High",
+        "confidence": 85,
+        "evidence": "BMW has issued a profit warning citing an accelerating decline in the Chinese market."
+      },
+      {
+        "title": "Emerging Competition from Local EV Makers",
+        "category": "Competitive",
+        "severity": "Medium",
+        "confidence": 70,
+        "evidence": "Chinese electric vehicle manufacturers are increasingly challenging established automakers like BMW."
+      },
+      {
+        "title": "Geopolitical Risks in the Middle East",
+        "category": "Regulatory",
+        "severity": "High",
+        "confidence": 80,
+        "evidence": "BMW has highlighted risks from the Middle East as a factor in its profit warning."
+      }
+    ],
+    "sources": [
+      {
+        "source": "newsapi",
+        "title": "BMW Issues Brutal Profit Warning as China and Iran Risks Collide",
+        "url": "https://app.moby.co/home/news/news-bmw-issues-brutal-profit-warning-as-china-and-iran-risks-collide?utm_source=yahoo_finance&amp;utm_medium=rss"
+      },
+      {
+        "source": "newsapi",
+        "title": "BMW slashes profit forecast as China’s EV makers squeeze European carmakers on t",
+        "url": "https://thenextweb.com/news/bmw-profit-warning-china-european-carmakers/"
+      },
+      {
+        "source": "google-news",
+        "title": "BMW Cuts 2026 Outlook on China Weakness, Mideast Risks - Mexico Business News",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPd2ktaW1BQVptOG8zN2hvQklLVFFhLWk2UnI3RWxMZGZLeWdYbkdGdDF2eGY5ZjEycS1iOUFOa1ZyRWwtczAxMXBUU21xR0xLdmhNbkY0akU2NF84MmJaQzR4OWFsVEpqbkNqS2x0ajhrX204OGRBdnRFRFBxazg5TU9nOFVveV9QS0ltZktTN1phS0hFSmRQcGx3?oc=5"
+      }
+    ]
+  },
+  "trends": {
+    "type": "trends",
+    "items": [
+      {
+        "title": "Automated Driving Systems",
+        "description": "BMW and Qualcomm have jointly developed a groundbreaking automated driving system.",
+        "relevance": "High",
+        "evidence": "Qualcomm and BMW Group Unveil Groundbreaking Automated Driving System with Jointly Developed Software Stack"
+      },
+      {
+        "title": "Neue Klasse Platform",
+        "description": "BMW is focusing on the Neue Klasse platform, which includes advanced battery technology and intelligent assistance systems.",
+        "relevance": "High",
+        "evidence": "BMW Q3 2025 presentation slides: Neue Klasse and battery tech to drive future growth"
+      },
+      {
+        "title": "Electric Vehicle (EV) Innovation",
+        "description": "BMW is showcasing new EV concepts, such as the M Concept Neue Klasse, indicating a strong push towards electric vehicle innovation.",
+        "relevance": "High",
+        "evidence": "BMW’s menacing new EV concept offers an early look at the first electric M3 [Images]"
+      }
+    ],
+    "sources": [
+      {
+        "source": "google-news",
+        "title": "Qualcomm and BMW Group Unveil Groundbreaking Automated Driving System with Joint",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRjgwOHZneUhnNGhCUXI2TmtKNWpjRll5eklYSWQxSmg3VDFra053aDc2WkFEcl84SWRPSVFUV09KVU43NWZPREdKZV9yR2lJaXpiaUNJc2ZtTmxqZmRFN3hGOTc4SmpyV3NrdGN5bTYyTmVfclgyZzhvNFdWSG9qT1doSWN3eURoNm8zb3lQc0dNMHF2T1Nac0FmdzBqcDVyZVJEa183Wk9fMDZMUnVYcQ?oc=5"
+      },
+      {
+        "source": "google-news",
+        "title": "BMW Q3 2025 presentation slides: Neue Klasse and battery tech to drive future gr",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOTEtackpRaUxnbVFUMVFOYUFnWXltLW1OZ2pEM2VPTDVwelNhYkZkWHpGbGdpdWRUNzhJcUp3Y0tQcUJWSVVSMVlmcDMyS21VM0twSGJDcV9sVUs5eGVGM3dITXF2T0Vrdmk1T0FVdVc4QVpHb1pFRk1udWtITDFzSjREWVVxd05Qa0g4aTlOaHBMdzBnZ2NRTU02aDcxdjBHQ3V3RHNpbF9zTGZVampZNUNjb1RHWW1DU3B5WGRvajZTN1NrRDZFcVk5bXduc09NdjRiZHV6RQ?oc=5"
+      },
+      {
+        "source": "google-news",
+        "title": "Forward momentum through technology openness, strong product line-up and NEUE KL",
+        "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxOU3Z3elIyU1hWdnNKOEhPdG8tcU5qazM3T2N2RmVyZ1htaTlQV3NNQTk5ZlFZcnlHLUxfN0JCcWN1bkw1Rm9EWmdXcHFEN0J1cGstR2VOdDYzUDhldmhDdDhxTkxWTlZUSkhEbzFZaGp1YnlBMGlnM3VuSWZIbGRwZ29DdmJFbUljWUxzT1ZwUkFOTmt4Q25NbWthRTJEQ0w5emg5b0hCNzktQTdLWHJNWWpGSDJ2OV9yaGxNMUxlN0dPV1NCaVJ2bkMyZUpTYWxra1RJaDFqSmRtdVdYX2RnbjZhZUpNVFNld1hXRE5EY0dIMWI3WV9NTjZjX2kxNGhGT0oxVG4xTmVPTjFTbDZSMWUxdncyZlVST205dEVxMmxqZEpY?oc=5"
+      }
+    ]
+  },
+  "competitors": {
+    "type": "competitors",
+    "answer": "**Executive Summary:**\n\nBMW's position in the electric vehicle (EV) market is competitive but complex against Tesla, BYD, Mercedes, and Audi. Here’s an analysis based on recent trends:\n\n1. **Market Share Dynamics:**\n   - **Hong Kong Market:** In Hong Kong's right-hand drive EV market, BYD has surpassed both BMW and Tesla.\n   - **Global Sales Trends:** BMW and Mercedes-Benz have seen a significant increase in their EV sales during Q3, while Tesla has lost some market share.\n\n2. **Product Strategy:**\n   - **New Models:** Both BMW and Mercedes are launching new electric SUVs to compete directly with Tesla's Model Y and X.\n   - **Next-Generation Vehicles:** BMW is unveiling next-generation EV models specifically designed to challenge Tesla and BYD in the global market.\n\n3. **Competitive Landscape:**\n   - **BYD:** Outperforms BMW and Tesla in Hong Kong, indicating strong local presence and possibly lower pricing or better-suited products for specific markets.\n   - **Mercedes-Benz:** Competing strongly with new EV models that are gaining traction against Tesla.\n   - **Tesla:** Still a dominant player but facing increasing competition from traditional automakers like BMW and Mercedes.\n   - **Audi:** Not explicitly mentioned in the sources, but given Audi's parent company (Volkswagen) is also a major player in EVs, it likely has a significant presence as well.\n\n**Conclusion:**\nBMW is strategically positioning itself to challenge Tesla’s dominance by launching new models tailored for global markets. However, BMW faces stiff competition from BYD in specific regions and Mercedes-Benz in the broader market. The company needs to continue innovating and expanding its product range to maintain or grow its market share against these competitors.\n\n**Recommendations:**\n- Accelerate EV model launches with a focus on affordability and regional customization.\n- Strengthen partnerships or collaborations for battery technology and supply chain resilience.\n- Enhance marketing strategies in regions where BYD is outperforming, such as Hong Kong.",
+    "sources": [
+      {
+        "source": "google-news",
+        "title": "BYD outsells Tesla, BMW in Hong Kong’s right-hand drive EV market - South China ",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPYjVjOTlkNE9xVzh1WlFMQ2pKRjV5eHB1ckNWT2RFMG5NeTZURVJVZXoxVjA2NEI3RzByTmdhNmFfakZEbjZ0UUtQZUR4LVNsV3oyak1Cc0tncVByZ1gzUkVTYnBtTHBaNno0RmstYW9vTDlmZFJyNWZFV2xYXzFVUzVIMGc1R3I1eWJFMzZJTUxCSEdDY0dMSWpVYWVvTkhPRndGR2VlOUcyN25LTWQtUElQWlZXck1MOFp4anJJLWN2RW5zejVlY2Zn0gHKAUFVX3lxTE5KSGd4cjZjdWZUZjBnd0dJYXpETXJuY2h3UXlDR19oZ2x5dDU4TnZJVC1nSmlvOHlmSWhWYS1MendwV1hIS1hqcWRpdTBoeWRJRHc1eVFQbDZHUXk5aXZGSmJ3a20tSVRyelY2ZllsUU9udVk2TUdRQ0VtT0hiNVowN2hfby0tQzJ2SXBUT0ZjTldDYlhYZHFGX2d3cnkyR2dhN2FVT0hSR1JSSWJXS0tiaWlfeUo5UnFyNTRHdVowWXd1TVF1ZFpva2c?oc=5"
+      },
+      {
+        "source": "google-news",
+        "title": "BMW and Mercedes unveil new electric SUVs, providing competition to Tesla - The ",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOE1nQ0t5Y0VaRk1QS0dBT1RlSzYyV0dtMUtobnNOWmdkeHhiOGE1X2cyV1BfckFnenpDandqVU9lbFNIdndHSHJ2dWwzNDMtd2FsakdvMTFrYmNRSWFTOG40N0N6Q2h1QTJSdkthTlBjSDJrN1hqWlhJa3NyQWhQbTZtZ0VITjNJNW5aNkEtRHFHbzZTdHVhRVNYeXdSYWktcjFINzhFNk05RjlPS1hLQmxCQVV2aFlPRGFqVFNwNmVDZw?oc=5"
+      },
+      {
+        "source": "google-news",
+        "title": "BMW, Mercedes-Benz EV sales jump in Q3, as Tesla loses market share - WardsAuto",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQX1V1Y0FXU1k3bGVlV0pRZEh2V1JlVlJ2UkVCT2QxWDE4QW9EU0lzOTJuOHFKUmVmd0hsSE9nZjJUZW5nQ3c1UG5FRVdNODBQZzlWSFRlUUlxRTYzbmtteEc5NFktZXdPSWdtaGNTcU1hQ2JNUTA0STJHeHRvd1ZQVVlPVTZiZk1JdFBYV3FqTk93OW5VZGUzTjRDcllGcm5Hd1VSRHZQTHAteHpGckdDRw?oc=5"
+      }
+    ]
+  },
+  "recommendations": {
+    "type": "recommendations",
+    "items": [
+      {
+        "recommendation": "Accelerate investment in solid-state battery technology to maintain competitive edge",
+        "priority": "High",
+        "supporting_evidence": [
+          "BMW Group Strengthens Leadership Position in Battery Technology with Investment in Solid-State Innovator Solid Power - BMW Group"
+        ],
+        "expected_impact": {
+          "revenue": "Increase in long-term revenue from technological leadership",
+          "market": "Enhanced market position due to advanced battery technology",
+          "customer": "Improved customer satisfaction through superior product performance"
+        },
+        "risk_assessment": {
+          "financial": "High initial investment costs",
+          "operational": "Technical challenges and delays",
+          "strategic": "Risk of competitors catching up"
+        }
+      },
+      {
+        "recommendation": "Expand luxury EV market share in India by leveraging local growth",
+        "priority": "Medium",
+        "supporting_evidence": [
+          "BMW bets on India growth, EV demand to power luxury market leadership - The Times of India",
+          "'Luxury EVs are expanding the market': BMW Group India CEO on record 2025 sales - HT Auto"
+        ],
+        "expected_impact": {
+          "revenue": "Increased revenue from growing Indian market",
+          "market": "Enhanced brand presence in emerging markets",
+          "customer": "Higher customer engagement through tailored offerings"
+        },
+        "risk_assessment": {
+          "financial": "Market entry costs and competition",
+          "operational": "Adaptation to local regulations and consumer preferences",
+          "strategic": "Risk of overextension"
+        }
+      },
+      {
+        "recommendation": "Enhance digital capabilities in China by establishing advanced IT R&D hubs",
+        "priority": "High",
+        "supporting_evidence": [
+          "BMW establishes largest Asia-based IT R&amp;D hub in Nanjing to drive digital transformation in China - Gasgoo"
+        ],
+        "expected_impact": {
+          "revenue": "Boosted revenue from improved product offerings",
+          "market": "Increased market share through technological innovation",
+          "customer": "Enhanced customer experience with advanced features"
+        },
+        "risk_assessment": {
+          "financial": "Significant investment required for R&amp;D facilities",
+          "operational": "Challenges in integrating new technologies and processes",
+          "strategic": "Risk of not meeting digital transformation goals"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "google-news",
+        "title": "BMW bets on India growth, EV demand to power luxury market leadership - The Time",
+        "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPYjhBZUpybzdTSFhVeG9IVWI5Z25yZ0RoYTgzSEJIdTkyQUktaERpZW1RMGRSaGowaHI0dkhmZ01qVVJiWUY1MHhrbU9WNjU0dzJnVG5vSTcxQlBjRDBIYnNmQmRqNE1Zb0tkZzE1aGtmaXpGTEpqVlFhRzAzcGljWW1WTTB0WlBpUEF3YXlodVpBM2lpXy1MVFRNY1BNYWU4Mm45YWo1SmhDSVpBdG1SRGQyMFQySFVRQXE5a1JTeVl3VjJMXzZGV2JETFhsWGVfWXo2NE05bmc1TV9QN19pY1E1Vl9sUnNPYlHSAe8BQVVfeXFMTnBxeHJGcnVZUTBaa1JyRThTRVY3LTJQSjhrYUR1bWdJbjZUdzV2a094S0JPTTdlTFZyQi14clhMNkhCUXpnVXdNMFZaLXNzbVBjc0IxWEdDOHZJQm41U2RUM0dxY0hCWEdObWlnWXBUb1ZiaVFCTGlWQjRMTXNjdUVlNU1SQlA3cDdrcnFvWExjS3RTM3lOT1VVU0hlZkxEdmpId0lhUE5HQVJWQjJCUkhYcWpLVkUwNmpTT0x4eWF5UDZnNWFVeDZ3cmVzYXNaRjU3RDhIalY4bkpyYmMtdW1NcXczWjQxaFNrVlNDU1k?oc=5"
+      },
+      {
+        "source": "google-news",
+        "title": "BMW unveils iX3 and strategy to take on Tesla and Chinese EV rivals - CBT News",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNT2xKYlI5RW9RaW5LMnBQSHlhenpZUjBQLThrNG00UXBTZTFROHJvUlhVZVp0Tk5MR0VnMDVfMXZ5RDRQN0ZNQTVrMFA2QzFRRUxoTmFXLVJneDJGRC1lbDhHbDkxUnVGWHNlZmcwYzVYWU9hZ3BEaVJVS0NSd0NnMFZBYWo4emRoUkprNkQ4YTRib1dCTkpj?oc=5"
+      },
+      {
+        "source": "google-news",
+        "title": "Toyota and BMW are the latest casualties in China's evolving EV market - Busines",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWXFiYkJ5Tloxak1nSkdycGpKNEM2d0d0bEE2Zk05b2o4b01MNXJ1NkFnVWRYV2tCSVdvcVdnRlB4M0ZIU0wyUDNQamZFT3BmanV3VlRiYi1rcmNyNUpqM3lEakpKN2hpaUo3aVFHMGlvb2hsTkhjNnRDcExXeTNPczNUUTQxeGYyVGhjc3d6OUd0QQ?oc=5"
+      }
+    ]
+  },
+  "ceo_briefing": {
+    "type": "ceo_briefing",
+    "answer": "## WHAT HAPPENED\n\n- **Profit Warning Issued**: BMW issued a significant profit warning, lowering its forecasted automotive EBIT margin to 1%–3%, down from previous guidance of 4%–6%. This is primarily attributed to weakening sales in China.\n- **Strategic Shift Needed**: The company is planning a major strategy shift due to the downturn in China and increased competition from Chinese EV makers, which are squeezing European carmakers on multiple fronts.\n- **Cost-Cutting Measures Announced**: In response to the profit warning, BMW has announced plans to cut more costs as part of an enhanced cost-cutting program aimed at improving profitability.\n\n## WHY IT MATTERS\n\nThe strategic implications are significant. The downturn in China and increased competition from local EV manufacturers pose a substantial threat to BMW's market share and profitability. This necessitates a rapid reassessment of the company’s global strategy, particularly focusing on strengthening its position in key markets like China while also addressing cost efficiency.\n\n## WHAT TO DO NEXT\n\n1. **Accelerate Investment in Electric Vehicles**: Prioritize investment in electric vehicle (EV) technology to compete more effectively with Chinese EV manufacturers. This includes expanding production capacity for models like the iX3 and developing new, competitive EV offerings.\n   \n2. **Enhance Market Presence in China**: Develop a comprehensive strategy to regain market share in China by understanding local consumer preferences better and collaborating with local partners or suppliers to enhance competitiveness.\n\n3. **Implement Aggressive Cost-Cutting Measures**: Execute cost-cutting initiatives more aggressively across the company to improve margins, focusing on areas such as manufacturing efficiency and supply chain optimization.\n\n## CONFIDENCE LEVEL\n\n**High**\n\nThe confidence level is high due to clear evidence of market challenges in China and the strategic necessity for BMW to adapt quickly. The actions outlined are directly aligned with addressing these issues and improving long-term profitability.",
+    "sources": [
+      {
+        "source": "newsapi",
+        "title": "BMW issues a big profit warning it once again blames on China. The automaker is ",
+        "url": "https://biztoc.com/x/3ca4b7ed9693ae34"
+      },
+      {
+        "source": "google-news",
+        "title": "BMW cuts profitability outlook to as low as 1% on China slump, Middle East fallo",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0wSkJ1azdCUERFclo0MDhWY2MtSXhPY3o5X1JjekJUVUNQNk5FNWE3RUdiaTNUaV9kVnFwZVdZSThGSV9mUEdKdmIyb0JDTjVnY2hndndIZnlKOUlSLXBTY0R2UWlJMDFkTVpiWFpvWHo0bjBaajBBY1VaM0d5Ums?oc=5"
+      },
+      {
+        "source": "newsapi",
+        "title": "BMW slashes profit forecast as China’s EV makers squeeze European carmakers on t",
+        "url": "https://thenextweb.com/news/bmw-profit-warning-china-european-carmakers/"
+      }
+    ]
+  },
+  "sentiment": {
+    "overall_score": 0.539,
+    "raw_avg": 0.077,
+    "positive_count": 61,
+    "negative_count": 30,
+    "neutral_count": 309,
+    "total": 400,
+    "source_sentiment": {
+      "newsapi": 0.18962962962962962,
+      "google-news": 0.032628502664603744,
+      "rss-eletric-cars": 0.0,
+      "bmw-official": 0.11764705882352941
+    },
+    "label": "Mixed"
+  },
+  "sentiment_summary": "1. Overall sentiment: Mixed\n2. What's driving positive sentiment: BMW is focusing on software and brand value to compete with Tesla and Chinese EV rivals.\n3. What's driving negative sentiment: BMW faces challenges in its biggest market, and there are concerns about margin pressure expected in 2026.",
+  "sentiment_comparison": {
+    "official_avg": 0.118,
+    "official_count": 17,
+    "independent_avg": 0.076,
+    "independent_count": 383,
+    "gap": 0.042,
+    "interpretation": "BMW's official messaging is broadly aligned with independent coverage, suggesting transparent and consistent communication."
+  },
+  "generated_at": "2026-06-22T18:08:49.532402"
+}
