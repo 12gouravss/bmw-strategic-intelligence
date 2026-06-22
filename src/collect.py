@@ -26,7 +26,6 @@ NEWSAPI_KEY = os.getenv("NEWSAPI_KEY")
 DATA_DIR = Path("./data")
 DATA_DIR.mkdir(exist_ok=True)
 
-
 def dedupe_id(text):
     return hashlib.md5(text.encode()).hexdigest()[:12]
 
@@ -64,7 +63,7 @@ def collect_newsapi():
                 articles.append({
                     "id": dedupe_id(title),
                     "source": "newsapi",
-                    "title":  title,
+                    "title": title,
                     "url": article.get("url", ""),
                     "text": desc + " " + cont,
                     "published": article.get("publishedAt", ""),
@@ -142,12 +141,12 @@ def collect_rss():
                 summary = entry.get("summary", "").lower()
                 if "bmw" in title or "bmw" in summary:
                     articles.append({
-                        "id":           dedupe_id(entry.get("title", "")),
-                        "source":       f"rss-{source_name}",
-                        "title":        entry.get("title", ""),
-                        "url":          entry.get("link", ""),
-                        "text":         entry.get("summary", ""),
-                        "published":    entry.get("published", ""),
+                        "id": dedupe_id(entry.get("title", "")),
+                        "source": f"rss-{source_name}",
+                        "title": entry.get("title", ""),
+                        "url": entry.get("link", ""),
+                        "text": entry.get("summary", ""),
+                        "published": entry.get("published", ""),
                         "collected_at": datetime.now().isoformat()
                     })
         except Exception as e:
@@ -177,12 +176,12 @@ def collect_bmw_official():
                 title = entry.get("title", "")
                 if title:
                     articles.append({
-                        "id":           dedupe_id(title),
-                        "source":       "bmw-official",
-                        "title":        title,
-                        "url":          entry.get("link", ""),
-                        "text":         entry.get("summary", "") or title,
-                        "published":    entry.get("published", ""),
+                        "id":dedupe_id(title),
+                        "source": "bmw-official",
+                        "title": title,
+                        "url": entry.get("link", ""),
+                        "text": entry.get("summary", "") or title,
+                        "published": entry.get("published", ""),
                         "collected_at": datetime.now().isoformat()
                     })
         except Exception as e:
@@ -196,12 +195,12 @@ def collect_bmw_official():
             title = entry.get("title", "")
             if title:
                 articles.append({
-                    "id":           dedupe_id(title),
-                    "source":       "bmw-official",
-                    "title":        title,
-                    "url":          entry.get("link", ""),
-                    "text":         entry.get("summary", "") or title,
-                    "published":    entry.get("published", ""),
+                    "id": dedupe_id(title),
+                    "source":"bmw-official",
+                    "title": title,
+                    "url": entry.get("link", ""),
+                    "text": entry.get("summary", "") or title,
+                    "published": entry.get("published", ""),
                     "collected_at": datetime.now().isoformat()
                 })
     except Exception as e:
@@ -255,9 +254,7 @@ def collect_gdelt():
 # MAIN CALLIMG FUNCTION
 
 def collect_all():
-    print("\n" + "="*60)
     print(" BMW STRATEGIC INTELLIGENCE — DATA COLLECTOR")
-    print("="*60 + "\n")
 
     all_articles = []
     all_articles.extend(collect_newsapi())
@@ -267,8 +264,8 @@ def collect_all():
     all_articles.extend(collect_gdelt())
 
     # Deduplicate by ID
-    seen    = set()
-    unique  = []
+    seen = set()
+    unique = []
     for article in all_articles:
         if article["id"] not in seen and article["title"].strip():
             seen.add(article["id"])
@@ -280,9 +277,8 @@ def collect_all():
         json.dump(unique, f, indent=2, ensure_ascii=False)
 
     # Summary
-    print("\n" + "="*60)
+
     print(f" COLLECTION SUMMARY")
-    print("="*60)
 
     from collections import Counter
     source_counts = Counter(a["source"] for a in unique)
@@ -291,7 +287,6 @@ def collect_all():
 
     print(f"\n  TOTAL: {len(unique)} unique articles")
     print(f"  SAVED: {output_file}")
-    print("="*60)
 
     return unique
 

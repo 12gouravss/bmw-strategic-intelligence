@@ -9,8 +9,8 @@ from datetime import datetime
 DATA_DIR = Path("./data")
 
 
-# Master orchestrator: runs collect -> process -> analyze -> cache.
-# skip_collect / skip_process let you reuse existing data for faster re-runs.
+# It collects -> process -> analyze -> cache.
+# skip_collect / skip_process - let you reuse existing data for faster re-runs.
 def run_pipeline(skip_collect=False, skip_process=False):
     start = time.time()
 
