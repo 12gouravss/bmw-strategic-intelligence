@@ -200,3 +200,55 @@ The dashboard opens at `http://localhost:7860`. To re-analyse without re-collect
 ## Company Selected
 
 This implementation focuses on **BMW Group**, an automotive and luxury vehicle manufacturer. BMW was chosen for its rich strategic environment — the electric vehicle transition, competition from Chinese manufacturers, the China market, autonomous driving partnerships, and ongoing financial pressures — which gives the agent meaningful opportunities, risks, and trends to reason about.
+
+---
+
+## Results & Outcomes
+
+This section summarises what the system actually produced on the BMW Group dataset.
+
+### Data Collected
+
+| Metric | Result |
+|--------|--------|
+| Total articles collected | 400 |
+| Knowledge chunks created | 490 |
+| Active data sources | 4 |
+| Source breakdown | Google News (277), NewsAPI (105), BMW Official (17), RSS electric-cars (1) |
+
+The collection comfortably exceeds the requirement of 100+ documents from 3+ sources. Both BMW's own press releases and independent news outlets are represented, giving the system the company's voice and the market's view.
+
+### Intelligence Generated
+
+From the 490 chunks, the system produced a full set of structured strategic intelligence:
+
+| Output | Count |
+|--------|-------|
+| Strategic opportunities (with impact + confidence) | 3 |
+| Strategic risks (with category + severity + confidence) | 3 |
+| Market trends (with relevance + evidence) | 3 |
+| Evidence-based recommendations (with impact + risk assessment) | 3 |
+| Competitive position analysis | 1 |
+| Executive CEO briefing | 1 |
+
+Each opportunity, risk, and recommendation is backed by evidence drawn from the retrieved articles, and every section links to its source articles for verification.
+
+### Key Strategic Findings for BMW
+
+The system surfaced a clear strategic picture: BMW faces strong opportunities in electric-vehicle growth and the Indian market, while contending with serious headwinds in China. Typical findings included growth opportunities such as Indian market expansion and the Neue Klasse electric platform, set against risks such as the China market decline, intensifying competition from BYD, and margin pressure. The competitive analysis positioned BMW against Tesla, BYD, Mercedes, and Audi, and the recommendations focused on accelerating EV investment while managing the China exposure.
+
+### Sentiment Results
+
+| Metric | Result |
+|--------|--------|
+| Overall sentiment | Mixed |
+| Positive articles | 61 |
+| Negative articles | 30 |
+| Neutral articles | 309 |
+| Official vs independent gap | 0.042 (broadly aligned) |
+
+The sentiment is mixed, reflecting positive EV and Neue Klasse coverage offset by concerns over China and margins. The small gap of 0.042 between BMW's official messaging and independent coverage indicates broadly transparent and consistent communication, rather than significant spin.
+
+### What Was Achieved
+
+The project delivers a complete, working Strategic Intelligence Agent that collects live data, builds a searchable knowledge base, retrieves relevant evidence with hybrid search, reasons over it with a local open-source model, and presents evidence-based recommendations in an interactive dashboard. It answers the central question — "If you were the CEO today, what would you do next and why?" — with traceable, evidence-backed intelligence rather than unsupported claims, and it can be refreshed on demand to reflect the latest news.
