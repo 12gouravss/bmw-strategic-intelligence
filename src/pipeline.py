@@ -36,18 +36,32 @@ def run_pipeline(skip_collect=False, skip_process=False):
         analyze_opportunities, analyze_risks, analyze_trends,
         analyze_competitors, generate_recommendations, generate_ceo_briefing
     )
-    # from src.sentiment import compute_sentiment, sentiment_summary
     from src.sentiment import compute_sentiment, sentiment_summary, compare_official_vs_independent
 
+    # Run specialist analyses first (CEO briefing depends on these)
+    opportunities   = analyze_opportunities()
+    risks           = analyze_risks()
+    trends          = analyze_trends()
+    competitors     = analyze_competitors()
+    recommendations = generate_recommendations()
+
+    # CEO briefing runs last — receives the other findings so it
+    # explicitly synthesizes them rather than re-deriving independently
+    ceo_briefing = generate_ceo_briefing(
+        opportunities=opportunities,
+        risks=risks,
+        recommendations=recommendations
+    )
+
     results = {
-        "opportunities":     analyze_opportunities(),
-        "risks":             analyze_risks(),
-        "trends":            analyze_trends(),
-        "competitors":       analyze_competitors(),
-        "recommendations":   generate_recommendations(),
-        "ceo_briefing":      generate_ceo_briefing(),
-        "sentiment":         compute_sentiment(),
-        "sentiment_summary": sentiment_summary(),
+        "opportunities":        opportunities,
+        "risks":                risks,
+        "trends":               trends,
+        "competitors":          competitors,
+        "recommendations":      recommendations,
+        "ceo_briefing":         ceo_briefing,
+        "sentiment":            compute_sentiment(),
+        "sentiment_summary":    sentiment_summary(),
         "sentiment_comparison": compare_official_vs_independent(),
     }
 

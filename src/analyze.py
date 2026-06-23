@@ -182,28 +182,72 @@ def analyze_competitors():
 
 
 # Task 7: CEO briefing 
-def generate_ceo_briefing():
-    query = "BMW strategy performance news latest developments profit China"
-    chunks = retrieve(query, top_k=15, rerank_top=8)
+# Stage 7: CEO briefing — synthesizes all other analyses
+def generate_ceo_briefing(opportunities=None, risks=None, recommendations=None):
+    # Build a summary from already-computed findings
+    prior = ""
+    if opportunities and risks and recommendations:
+        opp_lines = "\n".join(
+            f"  - {o.get('title','')}: {o.get('description','')[:100]}"
+            for o in opportunities.get("items", [])
+        )
+        risk_lines = "\n".join(
+            f"  - {r.get('title','')} [{r.get('severity','')}]: {r.get('evidence','')[:100]}"
+            for r in risks.get("items", [])
+        )
+        rec_lines = "\n".join(
+            f"  - [{r.get('priority','')}] {r.get('recommendation','')[:100]}"
+            for r in recommendations.get("items", [])
+        )
+        prior = f"""
+The intelligence system has already identified:
+
+OPPORTUNITIES:
+{opp_lines}
+
+RISKS:
+{risk_lines}
+
+RECOMMENDATIONS:
+{rec_lines}
+
+Your briefing must reference these specific findings.
+"""
+
+    # Also retrieve fresh chunks for additional context
+    query = "BMW strategic situation executive summary key developments"
+    chunks = retrieve(query, top_k=10, rerank_top=5)
     context = format_context(chunks)
-    answer = ask_llm(
-        """Generate an executive CEO briefing with exactly this structure:
 
-## WHAT HAPPENED
-(3-4 bullet points of the most important recent developments)
+    prompt = f"""{prior}
+Based on the findings above and the additional context below,
+write an executive CEO briefing.
 
-## WHY IT MATTERS
-(2-3 sentences on strategic implications)
+ADDITIONAL CONTEXT:
+{context}
 
-## WHAT TO DO NEXT
-(3 specific, prioritized actions with rationale)
+Structure your response exactly as:
 
-## CONFIDENCE LEVEL
-(State High/Medium/Low and why)""",
-        context
-    )
-    return {"type": "ceo_briefing", "answer": answer, "sources": extract_sources(chunks)}
+1. WHAT HAPPENED
+(2-3 sentences on the most significant recent developments)
 
+2. WHY IT MATTERS
+(2-3 sentences on strategic implications —
+reference the specific opportunities and risks above)
+
+3. WHAT TO DO NEXT
+(Reference the specific recommendations above,
+explain which to prioritize and why)
+
+4. CONFIDENCE LEVEL
+(High/Medium/Low with a brief reason)"""
+
+    answer = ask_llm(prompt, "")
+    return {
+        "type": "ceo_briefing",
+        "answer": answer,
+        "sources": extract_sources(chunks)
+    }
 
 # Live custom query - used by dashboard's Ask Intelligence
 def custom_query(question):
