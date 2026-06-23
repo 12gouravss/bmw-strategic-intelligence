@@ -110,4 +110,4 @@ if __name__ == "__main__":
         print(f"\nQuery: '{query}'")
         chunks = retrieve(query, top_k=10, rerank_top=3)
         for i, c in enumerate(chunks, 1):
-            print(f"  {i}. [{c['source']}] {c['title'][:65]}")
+            print(f" {i}. [{c['source']}] {c['title'][:65]}")

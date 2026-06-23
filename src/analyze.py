@@ -182,7 +182,7 @@ def analyze_competitors():
 
 
 # Task 7: CEO briefing 
-# Stage 7: CEO briefing — synthesizes all other analyses
+
 def generate_ceo_briefing(opportunities=None, risks=None, recommendations=None):
     # Build a summary from already-computed findings
     prior = ""
