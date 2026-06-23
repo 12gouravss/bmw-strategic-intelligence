@@ -74,7 +74,7 @@ def extract_sources(chunks):
     } for c in chunks[:3]]
 
 
-# Task 4: Opportunities (structured: impact + confidence + evidence)
+# Task 2: Opportunities (structured: impact + confidence + evidence)
 def analyze_opportunities():
     query = "BMW growth opportunities new markets electric vehicle expansion partnerships India"
     chunks = retrieve(query, top_k=12, rerank_top=6)
@@ -98,7 +98,7 @@ Return exactly 3 opportunities.""",
     return {"type": "opportunities", "items": data, "sources": extract_sources(chunks)}
 
 
-# Task 4: Risks (structured: category + severity + confidence)
+# Task 3: Risks (structured: category + severity + confidence)
 def analyze_risks():
     query = "BMW risks threats competition regulatory challenges supply chain China decline"
     chunks = retrieve(query, top_k=12, rerank_top=6)
@@ -143,7 +143,7 @@ Return exactly 3 trends.""",
     return {"type": "trends", "items": data, "sources": extract_sources(chunks)}
 
 
-# Task 6: Evidence-based recommendations 
+# Task 5: Evidence-based recommendations 
 def generate_recommendations():
     query = "BMW strategic recommendations investment technology market India China EV"
     chunks = retrieve(query, top_k=15, rerank_top=8)
@@ -168,7 +168,7 @@ Return exactly 3 recommendations.""",
     return {"type": "recommendations", "items": data, "sources": extract_sources(chunks)}
 
 
-# Task 5: Competitive position 
+# Task 6: Competitive position 
 def analyze_competitors():
     query = "BMW competitors Tesla BYD Mercedes Audi market share comparison EV"
     chunks = retrieve(query, top_k=12, rerank_top=6)
@@ -181,7 +181,7 @@ def analyze_competitors():
     return {"type": "competitors", "answer": answer, "sources": extract_sources(chunks)}
 
 
-# Task 5: CEO briefing 
+# Task 7: CEO briefing 
 def generate_ceo_briefing():
     query = "BMW strategy performance news latest developments profit China"
     chunks = retrieve(query, top_k=15, rerank_top=8)
