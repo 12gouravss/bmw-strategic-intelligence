@@ -8,7 +8,6 @@ This project was built for the NLP final examination at SRH University. It appli
 
 ## What Makes This an Agent (Not Just RAG)
 
-The professor's requirement was explicit: a basic RAG pipeline is not enough. The system must demonstrate autonomous agent behaviour:
 
 ```
 Goal → Plan → Retrieve → Analyze → Decide → Recommend → Validate
