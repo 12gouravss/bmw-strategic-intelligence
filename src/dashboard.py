@@ -11,12 +11,10 @@ from datetime import datetime
 DATA_DIR = Path("./data")
 
 
-# Load the cached analysis (so the dashboard opens instantly)
 def load_results():
     with open(DATA_DIR / "analysis_results.json") as f:
         return json.load(f)
 
-# Load collection stats for the overview tab
 def load_stats():
     articles = json.load(open(DATA_DIR / "articles.json"))
     chunks = json.load(open(DATA_DIR / "chunks.json"))
@@ -30,12 +28,11 @@ RESULTS = load_results()
 STATS = load_stats()
 
 
-# Render clickable source links (Markdown - reliably clickable in Gradio)
 def render_sources_md(section_key):
     sources = RESULTS.get(section_key, {}).get("sources", [])
     if not sources:
         return ""
-    md = "#### 📎 Verify the Evidence — Sources\n"
+    md = "#### Sources\n"
     for s in sources:
         url = s.get("url", "")
         title = s.get("title", "Untitled")
@@ -47,7 +44,6 @@ def render_sources_md(section_key):
     return md
 
 
-# Map a High/Medium/Low level to a colour
 def level_color(level):
     return {"High": "#e74c3c", "Medium": "#f39c12", "Low": "#27ae60"}.get(level, "#7f8c8d")
 
@@ -56,7 +52,6 @@ def priority_badge(priority):
     return f'<span style="background:{color};color:white;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:700;">{priority} PRIORITY</span>'
 
 
-# CSS for a clean web-app look
 CUSTOM_CSS = """
 .gradio-container { max-width: 1280px !important; margin: auto !important; font-family: 'Inter', -apple-system, sans-serif; }
 #hero { background: linear-gradient(120deg, #0b1f3a 0%, #1565c0 100%); padding: 32px; border-radius: 14px; margin-bottom: 8px; color: white; }
@@ -70,7 +65,6 @@ CUSTOM_CSS = """
 """
 
 
-# Charts
 def source_chart():
     s = STATS["sources"]
     fig = px.pie(names=list(s.keys()), values=list(s.values()), hole=0.45,
@@ -111,7 +105,7 @@ def sentiment_comparison_chart():
         textposition="auto"
     )])
     fig.update_layout(
-        title="Sentiment: BMW's Voice vs The Market",
+        title="Sentiment: BMW Official vs Independent News",
         yaxis=dict(title="Sentiment Score (-1 to +1)", range=[-1, 1]),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#e0e0e0"), height=320
@@ -124,8 +118,8 @@ def quadrant_chart():
 
     opp_x, opp_y, opp_text = [], [], []
     for o in RESULTS["opportunities"]["items"]:
-        opp_x.append(o.get("confidence", 50))
-        opp_y.append(level_to_num.get(o.get("impact_level", "Medium"), 2))
+        opp_x.append(o.get("confidence", 50) - 3)
+        opp_y.append(level_to_num.get(o.get("impact_level", "Medium"), 2) + 0.15)
         opp_text.append(o.get("title", ""))
     fig.add_trace(go.Scatter(
         x=opp_x, y=opp_y, mode="markers",
@@ -163,7 +157,6 @@ def quadrant_chart():
     return fig
 
 
-# HTML renderers for each intelligence section
 def render_metrics():
     return f"""
 <div class="metric-grid">
@@ -231,7 +224,7 @@ def render_recommendations():
         ev = "".join(f"<li style='color:#8fd9a8;'>{e}</li>" for e in rec.get("supporting_evidence", []))
         html += f"""<div class="intel-card" style="border:1px solid #2c3e6e;">
 <div style="display:flex;justify-content:space-between;align-items:center;">
-<h3 style="margin:0;color:#fff;">🎯 Recommendation {i}</h3>{priority_badge(rec.get('priority','Medium'))}</div>
+<h3 style="margin:0;color:#fff;">Recommendation {i}</h3>{priority_badge(rec.get('priority','Medium'))}</div>
 <p style="color:#fff;font-size:16px;font-weight:600;">{rec.get('recommendation','')}</p>
 <p style="color:#9fb3d9;margin-bottom:2px;"><b>Supporting Evidence:</b></p><ul>{ev}</ul>
 <p style="color:#9fb3d9;margin-bottom:2px;"><b>Expected Impact:</b></p>
@@ -243,7 +236,6 @@ def render_recommendations():
     return html
 
 
-# Live query - runs the full RAG pipeline in real-time
 def live_query(question):
     if not question.strip():
         return "Please enter a strategic question."
@@ -253,13 +245,86 @@ def live_query(question):
     return f"{res['answer']}\n\n---\n**Sources:**\n{src}"
 
 
-# Helper to build the sentiment gap line
+def confidence_statement(overall_confidence, num_rounds, research_confidence):
+    if overall_confidence >= 80:
+        level = "**High confidence.** The recommendations are well-supported by the gathered evidence."
+    elif overall_confidence >= 65:
+        level = "**Moderate confidence.** The recommendations are reasonably grounded, with some areas that would benefit from more evidence."
+    elif overall_confidence >= 50:
+        level = "**Limited confidence.** The evidence supports the general direction but specific details carry uncertainty."
+    else:
+        level = "**Low confidence.** The available evidence was thin; treat these as directional guidance."
+
+    note = ""
+    if research_confidence < 70:
+        note = (f" Research reached {research_confidence}/100 confidence after {num_rounds} round(s) — "
+                f"gaps remain but the agent has proceeded with what was gathered.")
+    return f"{level}{note}"
+
+
+def run_agent_display(goal):
+    if not goal.strip():
+        return "Please enter a strategic goal.", "", ""
+
+    from src.agent_core import run_reflexive_agent
+    trace = run_reflexive_agent(goal, verbose=False)
+
+    reasoning_md = "## Agent Reasoning Process\n\n"
+    reasoning_md += f"**Goal:** {trace['goal']}\n\n"
+    reasoning_md += f"**Plan:** {trace['plan']['plan']}\n\n"
+    reasoning_md += "---\n\n"
+    reasoning_md += "### Research Rounds\n\n"
+
+    for r in trace["rounds"]:
+        reasoning_md += f"**Round {r['round']}** — Confidence: `{r['confidence']}/100` "
+        reasoning_md += f"({'Sufficient' if r['sufficient'] else 'Gaps found'})\n\n"
+        for s in r["searches"]:
+            reasoning_md += f"- Searched: *\"{s['query']}\"* ({s['num_results']} results)\n"
+        if not r["sufficient"] and r["gaps"] != "none":
+            reasoning_md += f"- Gap: *{r['gaps']}*\n"
+        reasoning_md += "\n"
+
+    research_conf = trace["rounds"][-1]["confidence"] if trace["rounds"] else 0
+
+    recs_md = "## Validated Recommendations\n\n"
+    recs_md += f"**Overall Confidence: `{trace['overall_confidence']}/100`**\n\n"
+    recs_md += confidence_statement(
+        trace["overall_confidence"], len(trace["rounds"]), research_conf
+    ) + "\n\n"
+    recs_md += "*Each recommendation is validated against evidence and challenged by a contrarian critic.*\n\n---\n\n"
+
+    verdict_emoji = {
+        "SUPPORTED": "🟢", "PARTIALLY_SUPPORTED": "🟡", "UNSUPPORTED": "🔴", "UNKNOWN": "⚪"
+    }
+    robust_emoji = {"STRONG": "💪", "MODERATE": "👍", "WEAK": "⚠️"}
+
+    for i, rec in enumerate(trace["final_recommendations"], 1):
+        v_emoji = verdict_emoji.get(rec.get("verdict", "UNKNOWN"), "⚪")
+        r_emoji = robust_emoji.get(rec.get("robustness", "MODERATE"), "👍")
+
+        recs_md += f"### {i}. {rec.get('action', 'Recommendation')}\n\n"
+        recs_md += f"**Rationale:** {rec.get('rationale', '')}\n\n"
+        recs_md += f"{v_emoji} **Validation:** {rec.get('verdict', 'UNKNOWN')} (`{rec.get('confidence', 0)}/100`)\n\n"
+        recs_md += f"*{rec.get('validation_reasoning', '')}*\n\n"
+        recs_md += f"{r_emoji} **Robustness:** {rec.get('robustness', 'MODERATE')}\n\n"
+        recs_md += f"> **Counter-argument:** {rec.get('counterargument', 'N/A')}\n\n"
+        recs_md += f"> **Key Risk:** {rec.get('key_risk', 'N/A')}\n\n"
+        if rec.get("blind_spot"):
+            recs_md += f"> **Blind Spot:** {rec.get('blind_spot', '')}\n\n"
+        recs_md += "---\n\n"
+
+    status_md = (f"✅ Completed: {len(trace['rounds'])} research round(s), "
+                 f"{len(trace['final_recommendations'])} recommendation(s), "
+                 f"overall confidence {trace['overall_confidence']}/100.")
+
+    return status_md, reasoning_md, recs_md
+
+
 def sentiment_gap_text():
     comp = RESULTS.get("sentiment_comparison", {})
     return f"**Gap: {comp.get('gap', 0)}** — {comp.get('interpretation', '')}"
 
 
-# FULL LIVE REFRESH - collect, process, analyze, then update every component
 def refresh_everything(progress=gr.Progress()):
     try:
         from src.collect import collect_all
@@ -270,10 +335,8 @@ def refresh_everything(progress=gr.Progress()):
 
         progress(0.1, desc="Collecting from live sources...")
         collect_all()
-
         progress(0.25, desc="Processing and indexing...")
         process_all()
-
         progress(0.4, desc="Analyzing opportunities...")
         results = {}
         results["opportunities"] = analyze_opportunities()
@@ -296,18 +359,14 @@ def refresh_everything(progress=gr.Progress()):
         with open(DATA_DIR / "analysis_results.json", "w") as f:
             json.dump(results, f, indent=2, ensure_ascii=False)
 
-        progress(0.95, desc="Updating dashboard...")
         global RESULTS, STATS
         RESULTS = results
         STATS = load_stats()
-
         progress(1.0, desc="Done")
-        ts = RESULTS["generated_at"][:16].replace("T", " ")
-        msg = f"Full refresh complete at {ts}. Every tab below is updated live."
+        msg = f"✅ Full refresh complete at {RESULTS['generated_at'][:16].replace('T', ' ')}."
     except Exception as e:
-        msg = f" Refresh error: {str(e)}"
+        msg = f"❌ Refresh error: {str(e)}"
 
-    # Return fresh content for every component (order must match the outputs list)
     return (
         msg,
         render_metrics(), source_chart(), quadrant_chart(),
@@ -322,7 +381,67 @@ def refresh_everything(progress=gr.Progress()):
     )
 
 
-# Build the dashboard
+def quick_refresh(progress=gr.Progress()):
+    try:
+        from src.analyze import (analyze_opportunities, analyze_risks, analyze_trends,
+                                  analyze_competitors, generate_recommendations, generate_ceo_briefing)
+        from src.sentiment import compute_sentiment, sentiment_summary, compare_official_vs_independent
+
+        progress(0.2, desc="Re-analyzing opportunities and risks...")
+        opportunities = analyze_opportunities()
+        risks = analyze_risks()
+        trends = analyze_trends()
+        progress(0.5, desc="Re-analyzing competitors and recommendations...")
+        competitors = analyze_competitors()
+        recommendations = generate_recommendations()
+        progress(0.7, desc="Regenerating CEO briefing...")
+        ceo_briefing = generate_ceo_briefing(
+            opportunities=opportunities, risks=risks, recommendations=recommendations
+        )
+        progress(0.85, desc="Computing sentiment...")
+        results = {
+            "opportunities": opportunities, "risks": risks, "trends": trends,
+            "competitors": competitors, "recommendations": recommendations,
+            "ceo_briefing": ceo_briefing,
+            "sentiment": compute_sentiment(),
+            "sentiment_summary": sentiment_summary(),
+            "sentiment_comparison": compare_official_vs_independent(),
+            "generated_at": datetime.now().isoformat()
+        }
+
+        with open(DATA_DIR / "analysis_results.json", "w") as f:
+            json.dump(results, f, indent=2, ensure_ascii=False)
+
+        global RESULTS, STATS
+        RESULTS = results
+        STATS = load_stats()
+        progress(1.0, desc="Done")
+
+        return (
+            "✅ Quick refresh complete.",
+            render_metrics(), source_chart(), quadrant_chart(),
+            RESULTS["competitors"]["answer"], render_sources_md("competitors"),
+            render_trends(), render_sources_md("trends"),
+            render_opportunities(), render_sources_md("opportunities"),
+            render_risks(), render_sources_md("risks"),
+            sentiment_gauge(), sentiment_distribution(), RESULTS.get("sentiment_summary", ""),
+            sentiment_comparison_chart(), sentiment_gap_text(),
+            render_recommendations(), render_sources_md("recommendations"),
+            RESULTS["ceo_briefing"]["answer"], render_sources_md("ceo_briefing"),
+        )
+    except Exception as e:
+        return (f"❌ Quick refresh error: {str(e)}",
+                render_metrics(), source_chart(), quadrant_chart(),
+                RESULTS["competitors"]["answer"], render_sources_md("competitors"),
+                render_trends(), render_sources_md("trends"),
+                render_opportunities(), render_sources_md("opportunities"),
+                render_risks(), render_sources_md("risks"),
+                sentiment_gauge(), sentiment_distribution(), RESULTS.get("sentiment_summary", ""),
+                sentiment_comparison_chart(), sentiment_gap_text(),
+                render_recommendations(), render_sources_md("recommendations"),
+                RESULTS["ceo_briefing"]["answer"], render_sources_md("ceo_briefing"))
+
+
 def build_dashboard():
     with gr.Blocks(title="BMW Strategic Intelligence", theme=gr.themes.Base(primary_hue="blue"), css=CUSTOM_CSS) as app:
 
@@ -333,16 +452,16 @@ def build_dashboard():
          alt="BMW" style="height:60px;width:60px;background:white;border-radius:50%;padding:4px;">
     <div>
       <h1 style="margin:0;">BMW Strategic Intelligence Dashboard</h1>
-      <p style="margin:4px 0 0 0;"><b>AI-Powered Executive Decision Support</b> — "If you were the CEO today, what would you do next?"</p>
+      <p style="margin:4px 0 0 0;"><b>AI-Powered Executive Decision Support</b> — BMW Strategic Intelligence Agent</p>
     </div>
   </div>
-  <p style="font-size:13px;margin-top:10px;">Qwen 2.5 14B · Hybrid Search (BM25 + Vector + Reranker) · Live Multi-Source Intelligence</p>
+  <p style="font-size:13px;margin-top:10px;">Qwen 2.5 14B · Hybrid Search (BM25 + Vector + Reranker) · Multi-Source Intelligence</p>
 </div>
 """)
 
-        # Full live refresh button (updates everything)
         with gr.Row():
-            full_refresh_btn = gr.Button("🔄 Full Live Refresh — Collect & Re-analyze Everything (~3 min)", variant="primary")
+            quick_refresh_btn = gr.Button("⚡ Quick Refresh — Re-analyze", variant="primary")
+            full_refresh_btn = gr.Button("🔄 Full Refresh — Collect + Re-analyze", variant="secondary")
         refresh_msg = gr.Markdown()
 
         with gr.Tabs():
@@ -350,7 +469,7 @@ def build_dashboard():
                 ov_metrics = gr.HTML(render_metrics())
                 ov_chart = gr.Plot(source_chart())
                 gr.Markdown("### Strategic Priority Matrix")
-                gr.Markdown("*Where each opportunity and risk falls by impact and confidence. Top-right = act now.*")
+                gr.Markdown("*Impact vs confidence for each opportunity and risk.*")
                 ov_quadrant = gr.Plot(quadrant_chart())
 
             with gr.Tab("🌍 Market Intelligence"):
@@ -392,14 +511,55 @@ def build_dashboard():
                 ceo_sources = gr.Markdown(render_sources_md("ceo_briefing"))
 
             with gr.Tab("🔎 Ask Intelligence"):
-                gr.Markdown("### Ask the Intelligence System\n*Live query — runs the full RAG pipeline in real-time.*")
+                gr.Markdown("### Ask the Intelligence System")
                 q = gr.Textbox(label="Your Strategic Question", lines=2,
-                               placeholder="e.g. What should BMW do about the China market decline?")
+                               placeholder="e.g. What is BMW's current EV strategy?")
                 btn = gr.Button("Ask", variant="primary")
                 out = gr.Markdown()
                 btn.click(live_query, inputs=q, outputs=out)
 
-        # Wire the full refresh to update every component (order matches refresh_everything return)
+            with gr.Tab("🤖 Reflexive Agent"):
+                gr.Markdown("## Autonomous Strategic Agent")
+                gr.Markdown(
+                    "Give the agent a strategic goal. It will plan its own research, "
+                    "run its own searches, assess its confidence and re-plan if needed, "
+                    "then recommend actions — validating each against evidence and "
+                    "challenging each with a contrarian critic before presenting."
+                )
+                agent_goal = gr.Textbox(
+                    label="Strategic Goal",
+                    lines=2,
+                    placeholder="e.g. What should BMW do about the China market decline?"
+                )
+                agent_run_btn = gr.Button("🚀 Run Agent", variant="primary")
+                agent_status = gr.Markdown()
+                with gr.Row():
+                    with gr.Column():
+                        agent_reasoning = gr.Markdown()
+                    with gr.Column():
+                        agent_recs = gr.Markdown()
+                agent_run_btn.click(
+                    run_agent_display,
+                    inputs=agent_goal,
+                    outputs=[agent_status, agent_reasoning, agent_recs]
+                )
+
+        quick_refresh_btn.click(
+            quick_refresh,
+            inputs=None,
+            outputs=[
+                refresh_msg,
+                ov_metrics, ov_chart, ov_quadrant,
+                mi_competitors, mi_comp_sources,
+                mi_trends, mi_trends_sources,
+                opp_html, opp_sources,
+                risk_html, risk_sources,
+                sent_gauge, sent_dist, sent_summary, sent_comp_chart, sent_gap,
+                rec_html, rec_sources,
+                ceo_text, ceo_sources,
+            ]
+        )
+
         full_refresh_btn.click(
             refresh_everything,
             inputs=None,

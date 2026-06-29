@@ -12,13 +12,11 @@ from dotenv import load_dotenv
 from tqdm import tqdm
 import hashlib
 
-# CONFIG —  how much to collect data 
-
-NEWSAPI_PER_QUERY = 50   
-GOOGLE_NEWS_PER_QUERY = 20  
-RSS_PER_FEED = 30  
-BMW_OFFICIAL_LIMIT = 15   
-BING_PER_QUERY = 15   
+# CONFIG — how much to collect per source
+NEWSAPI_PER_QUERY = 100
+GOOGLE_NEWS_PER_QUERY = 100
+RSS_PER_FEED = 50
+BMW_OFFICIAL_LIMIT = 50
 
 # Load .env file
 load_dotenv()
@@ -26,12 +24,37 @@ NEWSAPI_KEY = os.getenv("NEWSAPI_KEY")
 DATA_DIR = Path("./data")
 DATA_DIR.mkdir(exist_ok=True)
 
+
 def dedupe_id(text):
     return hashlib.md5(text.encode()).hexdigest()[:12]
 
 
-# SOURCE 1: NewsAPI:
+# ── Shared broad query set (covers many BMW topics so any user question has evidence) ──
+BMW_QUERIES = [
+    "BMW Group strategy",
+    "BMW financial results earnings",
+    "BMW sales figures quarterly",
+    "BMW China market",
+    "BMW China sales decline",
+    "BMW China strategy BYD competition",
+    "BMW electric vehicle EV",
+    "BMW Neue Klasse platform",
+    "BMW solid state battery technology",
+    "BMW software autonomous driving",
+    "BMW India market expansion",
+    "BMW Europe market",
+    "BMW United States sales",
+    "BMW vs Tesla competition",
+    "BMW vs Mercedes Audi luxury",
+    "BMW manufacturing production",
+    "BMW profit margin pressure",
+    "BMW hydrogen fuel cell",
+    "BMW supply chain",
+    "BMW new model launch",
+]
 
+
+# SOURCE 1: NewsAPI
 def collect_newsapi():
     api_key = os.getenv("NEWSAPI_KEY")
     if not api_key:
@@ -39,7 +62,9 @@ def collect_newsapi():
         return []
 
     print("Collecting from NewsAPI.")
-    queries = ["BMW electric vehicle", "BMW strategy", "BMW financial results"]
+    # NewsAPI free tier is rate-limited, so use a focused subset of queries
+    queries = ["BMW electric vehicle", "BMW strategy", "BMW financial results",
+               "BMW China market", "BMW Tesla competition"]
     articles = []
 
     for query in queries:
@@ -75,33 +100,16 @@ def collect_newsapi():
     print(f" NewsAPI: {len(articles)} articles")
     return articles
 
-# SOURCE 2: Google News RSS
 
+# SOURCE 2: Google News RSS
 def collect_google_news():
     print("Collecting from Google News RSS.")
-
-    queries = [
-        "BMW+electric+vehicle",
-        "BMW+strategy+2025",
-        "BMW+competitors+Tesla",
-        "BMW+financial+results+2025",
-        "BMW+China+market+sales",
-        "BMW+autonomous+driving",
-        "BMW+vs+Tesla+EV",
-        "BMW+iX+i4+electric",
-        "BMW+hydrogen+fuel+cell",
-        "BMW+supply+chain",
-        "BMW+profit+revenue",
-        "BMW+new+model+launch",
-        "BMW+BYD+competition",
-        "BMW+software+digital",
-        "BMW+luxury+market+share",
-    ]
-
     articles = []
-    for query in queries:
+
+    for query in BMW_QUERIES:
+        q = query.replace(" ", "+")
         try:
-            url = f"https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en"
+            url = f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
             feed = feedparser.parse(url)
             for entry in feed.entries[:GOOGLE_NEWS_PER_QUERY]:
                 title = entry.get("title", "")
@@ -120,32 +128,38 @@ def collect_google_news():
     print(f"Google News: {len(articles)} articles")
     return articles
 
-# SOURCE 3: RSS Feeds (Reuters, TechCrunch, Automotive News)
 
+# SOURCE 3: RSS Feeds (general business + automotive + EV industry)
 def collect_rss():
     print("Collecting from RSS feeds.")
 
     feeds = [
-        ("reuters", "https://feeds.reuters.com/reuters/businessNews"),
-        ("techcrunch", "https://feeds.techcrunch.com/TechCrunch/"),
-        ("automotive",  "https://www.autonews.com/rss.xml"),
-        ("eletric-cars", "https://electrek.co/feed/"),
+        ("reuters",      "https://feeds.reuters.com/reuters/businessNews"),
+        ("techcrunch",   "https://feeds.techcrunch.com/TechCrunch/"),
+        ("autonews",     "https://www.autonews.com/rss.xml"),
+        ("electrek",     "https://electrek.co/feed/"),
+        ("insideevs",    "https://insideevs.com/rss/articles/all/"),
+        ("electrive",    "https://www.electrive.com/feed/"),
+        ("autoblog",     "https://www.autoblog.com/rss.xml"),
+        ("motor1",       "https://www.motor1.com/rss/news/all/"),
+        ("cleantechnica","https://cleantechnica.com/feed/"),
     ]
 
     articles = []
     for source_name, feed_url in feeds:
         try:
-            feed = feedparser.parse(feed_url)
+            feed = feedparser.parse(feed_url, request_headers=HEADERS)
             for entry in feed.entries[:RSS_PER_FEED]:
-                title   = entry.get("title", "").lower()
-                summary = entry.get("summary", "").lower()
-                if "bmw" in title or "bmw" in summary:
+                title   = entry.get("title", "")
+                summary = entry.get("summary", "")
+                # Only keep BMW-relevant articles from general feeds
+                if "bmw" in title.lower() or "bmw" in summary.lower():
                     articles.append({
-                        "id": dedupe_id(entry.get("title", "")),
+                        "id": dedupe_id(title),
                         "source": f"rss-{source_name}",
-                        "title": entry.get("title", ""),
+                        "title": title,
                         "url": entry.get("link", ""),
-                        "text": entry.get("summary", ""),
+                        "text": summary,
                         "published": entry.get("published", ""),
                         "collected_at": datetime.now().isoformat()
                     })
@@ -157,12 +171,11 @@ def collect_rss():
 
 
 # SOURCE 4: BMW Official (Press + Investor Relations)
-
 def collect_bmw_official():
     print("Collecting from BMW Official sources...")
     articles = []
 
-    # Method 1: BMW Group PressClub RSS feeds (these work)
+    # BMW Group PressClub official RSS feeds
     rss_feeds = [
         "https://www.press.bmwgroup.com/global/rss.xml",
         "https://www.press.bmwgroup.com/united-states/rss.xml",
@@ -176,7 +189,7 @@ def collect_bmw_official():
                 title = entry.get("title", "")
                 if title:
                     articles.append({
-                        "id":dedupe_id(title),
+                        "id": dedupe_id(title),
                         "source": "bmw-official",
                         "title": title,
                         "url": entry.get("link", ""),
@@ -187,16 +200,16 @@ def collect_bmw_official():
         except Exception as e:
             print(f" BMW RSS error: {e}")
 
-    # Method 2: Google News filtered to BMW's official press domain (fallback)
+    # Fallback: Google News filtered to BMW's official press domain
     try:
         url = "https://news.google.com/rss/search?q=site:press.bmwgroup.com&hl=en-US&gl=US&ceid=US:en"
         feed = feedparser.parse(url)
-        for entry in feed.entries[:20]:
+        for entry in feed.entries[:30]:
             title = entry.get("title", "")
             if title:
                 articles.append({
                     "id": dedupe_id(title),
-                    "source":"bmw-official",
+                    "source": "bmw-official",
                     "title": title,
                     "url": entry.get("link", ""),
                     "text": entry.get("summary", "") or title,
@@ -211,12 +224,10 @@ def collect_bmw_official():
 
 
 # SOURCE 5: GDELT
-
 def collect_gdelt():
     print("Collecting from GDELT...")
-
     articles = []
-    queries = ["BMW", "BMW electric", "BMW strategy"]
+    queries = ["BMW", "BMW electric", "BMW strategy", "BMW China"]
 
     for query in queries:
         try:
@@ -250,9 +261,7 @@ def collect_gdelt():
     return articles
 
 
-
-# MAIN CALLIMG FUNCTION
-
+# MAIN CALLING FUNCTION
 def collect_all():
     print(" BMW STRATEGIC INTELLIGENCE — DATA COLLECTOR")
 
@@ -277,9 +286,7 @@ def collect_all():
         json.dump(unique, f, indent=2, ensure_ascii=False)
 
     # Summary
-
     print(f" COLLECTION SUMMARY")
-
     from collections import Counter
     source_counts = Counter(a["source"] for a in unique)
     for source, count in sorted(source_counts.items()):

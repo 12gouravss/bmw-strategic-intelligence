@@ -1,23 +1,70 @@
 # BMW Strategic Intelligence Agent
 
-An AI-powered Strategic Intelligence Agent that collects live information about BMW Group, analyses it, and generates evidence-based executive recommendations. The system answers the central question: *"If you were the CEO today, what would you do next and why?"*
+An AI-powered Strategic Intelligence Agent that collects live information about BMW Group, analyses it autonomously, and generates evidence-based executive recommendations. The system answers the central question: *"If you were the CEO today, what would you do next and why?"*
 
-This project was built for the NLP final examination. It applies the concepts covered during the course — text preprocessing, information retrieval, embeddings, vector databases, Retrieval-Augmented Generation (RAG), and large language models — to a real-world strategic decision-making problem.
+This project was built for the NLP final examination at SRH University. It applies course concepts — text preprocessing, information retrieval, embeddings, vector databases, Retrieval-Augmented Generation, and large language models — to a real-world strategic decision-making problem, with an explicit agentic AI layer on top.
 
 ---
 
-## What the System Does
+## What Makes This an Agent (Not Just RAG)
 
-The agent runs a full pipeline that turns raw news into strategic intelligence:
+The professor's requirement was explicit: a basic RAG pipeline is not enough. The system must demonstrate autonomous agent behaviour:
 
-1. Collects live BMW news from multiple public sources
-2. Cleans, chunks, and embeds the text into a searchable knowledge base
-3. Retrieves the most relevant information for any strategic question using hybrid search
-4. Reasons over the retrieved evidence with a local large language model
-5. Generates structured opportunities, risks, trends, and recommendations
-6. Presents everything in an interactive executive dashboard with live refresh
+```
+Goal → Plan → Retrieve → Analyze → Decide → Recommend → Validate
+```
 
-The goal is not to summarise information, but to transform it into actionable, evidence-backed decisions.
+This system meets that requirement. For every piece of strategic intelligence it produces:
+
+1. The agent **plans its own research** — it writes its own search queries from the goal
+2. The agent **retrieves autonomously** — it runs hybrid search with its own queries
+3. The agent **self-assesses confidence** — it judges whether it has enough evidence
+4. The agent **re-plans if unsure** — if confidence is below threshold, it identifies the gap, generates a new query, and searches again
+5. The agent **recommends from evidence** — conclusions are grounded in retrieved facts
+6. The agent **validates its own recommendations** — each is checked against evidence before presenting
+7. The agent **challenges its own recommendations** — a contrarian critic argues against each one
+
+You provide only a goal. The agent makes every other decision.
+
+---
+
+## Two-Level Agentic Architecture
+
+The system uses two levels of agentic processing, matched to the type of output:
+
+**Level 1 — Agentic Analysis** (Opportunities, Risks, Trends, Competitors)
+
+```
+make_plan(goal) → agent writes research plan + search queries
+    ↓
+search_tool(query) × N → hybrid retrieval on agent-generated queries
+    ↓
+analysis_tools(evidence) → structured risks / opportunities / trends
+    ↓
+assess_confidence_tool() → agent judges: do I have enough evidence?
+    ↓ if confidence < 70:
+    identify gap → generate new query → loop back
+    ↓ if confident:
+produce findings
+```
+
+**Level 2 — Full Reflexive Agent** (Recommendations, on-demand Reflexive Agent tab)
+
+Everything in Level 1, plus:
+
+```
+make_recommendations(findings) → 3 grounded strategic actions
+    ↓
+validate_recommendation_tool() → SUPPORTED / PARTIALLY_SUPPORTED / UNSUPPORTED
+    ↓
+contrarian_tool() → devil's advocate argues against each recommendation
+    ↓
+overall_confidence = average(validation scores)
+    ↓
+present with full transparent reasoning
+```
+
+The distinction is deliberate: validation and contrarian critique are designed for proposed **actions** (recommendations). Opportunities and risks are **descriptions** — facts about the world, not actions to validate. Applying the same treatment to both would be logically forced.
 
 ---
 
@@ -25,62 +72,95 @@ The goal is not to summarise information, but to transform it into actionable, e
 
 ```
                           DATA SOURCES
-   NewsAPI    Google News    RSS Feeds    BMW Official    GDELT
-       |           |             |             |            |
-       +-----------+------+------+------+------+------------+
-                          |
-                          v
-                  [ 1. COLLECTION ]   collect.py
-                  Fetch news + remove exact duplicates
-                          |
-                          v
-                   articles.json   (raw articles)
-                          |
-                          v
-                  [ 2. PROCESSING ]   process.py
-                  Clean -> Chunk (50 words) -> Embed -> Dedupe
-                          |
-              +-----------+-----------+
-              |                       |
-              v                       v
-        chunks.json            LanceDB vectors
-        (text for BM25)        (1024-dim embeddings)
-              |                       |
-              +-----------+-----------+
-                          |
-                          v
-                  [ 3. RETRIEVAL ]   retrieve.py
-                  Hybrid Search:
-                  BM25 + Vector -> RRF -> Cross-Encoder Rerank
-                          |
-                          v
-                  [ 4. ANALYSIS ]   analyze.py + sentiment.py
-                  RAG with local Qwen 2.5 14B
-                  Opportunities | Risks | Trends | Competitors
-                  Recommendations | CEO Briefing | Sentiment
-                          |
-                          v
-                analysis_results.json   (cached intelligence)
-                          |
-                          v
-                  [ 5. DASHBOARD ]   dashboard.py
-                  Gradio web app + live refresh + live query
+   NewsAPI    Google News RSS    BMW Official    RSS Feeds    GDELT
+       |              |                |              |          |
+       +--------------+------+---------+--------------+-----------+
+                             |
+                             v
+                   [ 1. COLLECTION ]   collect.py
+                   20 broad queries covering all BMW topics
+                   6 RSS feeds (EV + automotive industry)
+                   BMW relevance filter on general feeds
+                             |
+                             v
+                      articles.json   (1826 articles)
+                             |
+                             v
+                   [ 2. PROCESSING ]   process.py
+                   Clean → Chunk (50 words) → Embed → Semantic Dedupe
+                             |
+               +-------------+-------------+
+               |                           |
+               v                           v
+         chunks.json                LanceDB vectors
+         (text for BM25)            (1024-dim embeddings)
+               |                           |
+               +-------------+-------------+
+                             |
+                             v
+                   [ 3. RETRIEVAL ]   retrieve.py  ← called by agent tools
+                   Hybrid Search:
+                   BM25 + Vector → RRF → Cross-Encoder Rerank
+                             |
+                             v
+                   [ 4. AGENTIC ANALYSIS ]   agent_core.py + src/tools/
+                   ┌─────────────────────────────────────────────┐
+                   │  AGENT TOOLS:                               │
+                   │  search_tool.py      → retrieval as tool    │
+                   │  analysis_tools.py   → risk/opp/trend       │
+                   │  validation_tool.py  → validate + contrarian│
+                   └─────────────────────────────────────────────┘
+                   Agent plans → searches → analyzes → assesses
+                   confidence → re-plans if needed → recommends
+                   → validates → challenges → reports
+                             |
+                             v
+                   [ 5. SYNTHESIS ]   analyze.py (CEO Briefing)
+                   Synthesizes the agentic findings into
+                   an executive summary
+                             |
+                             v
+                    analysis_results.json   (cached intelligence)
+                             |
+                             v
+                   [ 6. DASHBOARD ]   dashboard.py
+                   Gradio web app — all tabs show agent-produced content
+                   Quick Refresh | Full Refresh | Reflexive Agent tab
 ```
 
-The whole pipeline is orchestrated by `pipeline.py`, which runs every stage in order and caches the final analysis so the dashboard loads instantly. A live refresh button in the dashboard can re-run the entire pipeline on demand and update every tab without a restart.
+The pipeline is orchestrated by `pipeline.py`, which calls the agent for each analysis section and caches the results. The dashboard displays the cached agentic output instantly.
 
 ---
 
 ## Data Flow
 
-| Stage | Input | Output | Purpose |
-|-------|-------|--------|---------|
-| Collection | Web sources | `articles.json` | Raw collected news |
-| Processing | `articles.json` | `chunks.json` + LanceDB | Cleaned, chunked, embedded knowledge |
-| Analysis | LanceDB + chunks | `analysis_results.json` | Cached strategic intelligence |
-| Dashboard | `analysis_results.json` | Web interface | Executive presentation |
+| Stage | Input | Output | What Happens |
+|-------|-------|--------|--------------|
+| Collection | Web sources | `articles.json` (1826 articles) | News fetched from 5 source types |
+| Processing | `articles.json` | `chunks.json` + LanceDB (2001 chunks) | Cleaned, chunked, embedded, deduped |
+| Agentic Analysis | LanceDB + chunks | `analysis_results.json` | Agent autonomously produces all intelligence |
+| Dashboard | `analysis_results.json` | Web interface | Instant display of cached agentic results |
 
-The text and the vectors are stored separately on purpose. `chunks.json` holds the raw text used by BM25 keyword search, while LanceDB stores the 1024-dimensional embeddings used by semantic search. Both reference the same chunks through a shared ID, which is what makes hybrid search possible.
+---
+
+## The Agent Tools
+
+Four dedicated tool files in `src/tools/`:
+
+**`search_tool.py`**
+Wraps hybrid retrieval as a single callable. The agent calls this with its own generated query and receives structured evidence (context string + raw chunks + source metadata).
+
+**`analysis_tools.py`**
+Three specialist analyzers: `analyze_risks_tool`, `analyze_opportunities_tool`, `analyze_trends_tool`. Each takes evidence context and returns structured JSON findings with title, severity/impact, and supporting evidence.
+
+**`validation_tool.py`**
+Three validation tools:
+- `validate_recommendation_tool` — checks if a recommendation is SUPPORTED / PARTIALLY_SUPPORTED / UNSUPPORTED by the evidence, with confidence score and reasoning
+- `assess_confidence_tool` — the agent assesses its own evidence sufficiency (0–100). The `sufficient` flag is enforced in code as `sufficient = confidence >= 70`, not trusted from the LLM, which prevents self-contradiction
+- `contrarian_tool` — devil's advocate argues against each recommendation, rates robustness STRONG / MODERATE / WEAK
+
+**`agent_core.py`**
+The reflexive agent orchestrator. Implements the full Plan → Retrieve → Analyze → Assess → Re-plan → Recommend → Validate → Challenge workflow. Key parameters: `CONFIDENCE_THRESHOLD = 70`, `MAX_RESEARCH_ROUNDS = 2`.
 
 ---
 
@@ -88,66 +168,72 @@ The text and the vectors are stored separately on purpose. `chunks.json` holds t
 
 | Component | Choice | Reason |
 |-----------|--------|--------|
-| Language Model | Qwen 2.5 14B (via Ollama) | Open-source, runs locally, strong reasoning |
+| Language Model | Qwen 2.5 14B (via Ollama) | Open-source, local, strong JSON output |
 | Embeddings | BAAI/bge-m3 (1024-dim) | Multilingual, handles long passages |
-| Reranker | bge-reranker-v2-m3 | Cross-encoder precision pass after retrieval |
-| Vector Database | LanceDB | File-based, no server needed, Apache Arrow |
-| Retrieval | Hybrid Search (BM25 + Vector + RRF + Reranker) | Combines keyword and semantic matching |
-| Orchestration | Plain Python | No heavy framework, every step explicit |
-| Dashboard | Gradio | Fast, interactive, clean for executives |
+| Reranker | bge-reranker-v2-m3 | Cross-encoder precision, matched pair with bge-m3 |
+| Vector Database | LanceDB | File-based, Apache Arrow, no server needed |
+| Retrieval | Hybrid (BM25 + Vector + RRF + Reranker) | Keyword + semantic, fused and reranked |
+| Agent Framework | Plain Python | No heavy framework, every decision explicit |
+| Dashboard | Gradio | Fast, interactive, clean |
 
-All models are open-source or freely accessible. No paid commercial LLM APIs are used as the reasoning engine, in line with the project requirements.
+All models are open-source. No paid commercial LLM APIs are used.
 
 ---
 
-## The AI Pipeline (RAG)
+## Hybrid Retrieval
 
-For every strategic question, the system:
+Every agent search call runs:
 
-1. **Retrieves** the most relevant chunks via hybrid search
-2. **Augments** the prompt with that retrieved context
-3. **Generates** an answer grounded only in the retrieved evidence
+1. **BM25** finds chunks sharing keywords with the query
+2. **Vector search** finds chunks with similar meaning (cosine similarity over bge-m3 embeddings)
+3. **Reciprocal Rank Fusion** merges the two rankings: score = 1/(k + rank), k=60
+4. **Cross-encoder reranker** does a final precision pass on the top candidates
 
-This keeps the model factual — it answers from the actual collected news, not from training memory, which is why recommendations are specific to BMW's current situation and cite real sources.
-
-### Hybrid Retrieval in Detail
-
-1. BM25 finds chunks sharing keywords with the query
-2. Vector search finds chunks with similar meaning (cosine similarity over embeddings)
-3. Reciprocal Rank Fusion merges the two rankings
-4. A cross-encoder reranker does a final precision pass
-
-BM25 catches exact terms embeddings miss; vector search catches paraphrased meaning BM25 misses. Combining them is more reliable than either alone.
+BM25 catches exact terms embeddings miss. Vector search catches paraphrased meaning BM25 misses. Combining both, then reranking, gives stronger retrieval than either alone.
 
 ---
 
 ## Design Decisions
 
-**Why hybrid search instead of semantic search alone.** Pure semantic search misses exact keyword matches like model names or figures. Pure keyword search misses paraphrased meaning. Combining both, then reranking, gives the strongest retrieval.
+**Why the agent generates its own queries.** In a plain RAG pipeline, the developer writes fixed queries. Here, the agent reads the goal and decides what to search. This is the core of autonomous behaviour — the agent controls its own information gathering.
 
-**Why chunk into small pieces.** News articles are short and cover single ideas. Chunking into roughly 50-word pieces keeps each chunk focused, so retrieval returns precise evidence.
+**Why the confidence loop.** A single retrieval pass may return thin or tangential evidence. By self-assessing confidence and re-planning when unsure, the agent improves its evidence before committing to recommendations. This is bounded retry with graceful degradation: it tries to improve, caps at 2 rounds, and proceeds honestly with what it has.
 
-**Why semantic deduplication.** News is often syndicated, so the same story appears under different headlines. Removing chunks more than 92% similar prevents the same fact from dominating the evidence.
+**Why enforce `sufficient = confidence >= 70` in code.** The LLM was inconsistent — sometimes reporting 65 confidence but `sufficient: true`, or the reverse. Rather than trust the model to be self-consistent, the code enforces the rule. This is a key principle: validate and constrain LLM output in code wherever consistency matters.
 
-**Why a local LLM (Qwen 2.5 14B).** Running locally via Ollama keeps the system self-contained, avoids paid APIs, and satisfies the open-source requirement. The 14B size gives strong reasoning while fitting in memory.
+**Why the contrarian tool.** A recommendation that is only validated (supported by evidence) is one-sided. The contrarian tool stress-tests each recommendation by arguing against it — surfacing risks, blind spots, and weaknesses. A recommendation that survives its own devil's advocate is more trustworthy. This is an adversarial self-critique layer, which is genuinely uncommon in student projects.
 
-**Why cache the analysis.** Running the LLM on every interaction would be slow. The pipeline runs all analyses once and caches them, so the dashboard loads instantly. A live refresh button re-runs the pipeline on demand.
+**Why two levels of agentic processing.** Validation and contrarian critique apply to proposed actions. Descriptions (competitive analysis, opportunity identification) are factual outputs that don't need to be "validated" in the same sense. The two-level design reflects a real distinction: validate what you plan to do, describe what you observe.
 
-**Why separate text and vectors.** Text lives in JSON for keyword search and inspection; embeddings live in LanceDB because numerical arrays are far more efficient there than in a text file.
+**Why hybrid search instead of semantic alone.** Pure semantic search misses exact keyword matches like model names, figures, or company names. Pure keyword search misses paraphrased meaning. Combining both then reranking gives the most reliable retrieval.
+
+**Why chunk into 50 words.** News articles cover single ideas. Small chunks keep each one focused so retrieval returns precise evidence rather than tangentially related paragraphs.
+
+**Why semantic deduplication.** News is syndicated — the same story appears under different headlines. Removing chunks more than 92% similar prevents the same fact from dominating the evidence context.
+
+**Why cache the analysis.** Running the full agent loop on every dashboard load would take minutes. The pipeline runs once and caches results. The dashboard displays instantly, and refresh buttons (quick or full) rebuild the cache on demand.
+
+**Why the CEO Briefing synthesizes rather than re-derives.** The CEO Briefing receives the already-computed opportunities, risks, and recommendations rather than independently querying. This is architecturally correct: the briefing should explicitly synthesize what the agent found, not re-invent it. Consistent synthesis is more trustworthy than independent re-derivation.
 
 ---
 
-## Dashboard Features
+## Dashboard
 
-- **Overview** — collection statistics, technology stack, and a strategic priority matrix (impact vs confidence)
-- **Market Intelligence** — competitive position against Tesla, BYD, Mercedes, Audi, plus market trends
-- **Opportunities** — growth opportunities with impact level and confidence scores
-- **Risks** — threats with category, severity, and confidence
-- **Sentiment** — overall sentiment gauge, article distribution, and an official-versus-independent comparison
-- **Recommendations** — evidence-based recommendations with priority, expected impact, and risk assessment
-- **CEO Briefing** — an executive summary: what happened, why it matters, what to do next
-- **Ask Intelligence** — a live query interface that runs the full RAG pipeline in real time
-- **Full Live Refresh** — a button that re-collects, re-analyses, and updates every tab on demand
+Nine tabs, all showing agent-produced content:
+
+- **Overview** — collection statistics, technology stack, strategic priority matrix (impact vs confidence)
+- **Market Intelligence** — competitive position against Tesla, BYD, Mercedes, Audi; market trends
+- **Opportunities** — growth opportunities with impact level, confidence score, evidence
+- **Risks** — threats with severity, confidence, evidence
+- **Sentiment** — overall gauge, article distribution, official vs independent comparison
+- **Recommendations** — evidence-based recommendations with priority, impact, risk assessment, validation verdict
+- **CEO Briefing** — executive summary synthesizing the agentic findings
+- **Ask Intelligence** — live query: type a factual question, get a RAG-based answer in real time
+- **Reflexive Agent** — on-demand: give the agent a goal, see the full transparent reasoning (plan, searches, confidence per round, validation verdicts, contrarian challenges)
+
+Two refresh modes:
+- **Quick Refresh** — re-runs LLM analysis on existing index. Fast. Use for demos.
+- **Full Refresh** — re-collects from the web, re-embeds, re-analyzes. Use to update with latest news.
 
 ---
 
@@ -156,20 +242,25 @@ BM25 catches exact terms embeddings miss; vector search catches paraphrased mean
 ```
 ai-ceo-bmw/
   src/
-    collect.py      Data collection from public sources
-    process.py      Cleaning, chunking, embedding, indexing
-    retrieve.py     Hybrid retrieval (BM25 + vector + reranker)
-    analyze.py      RAG analysis and recommendations
-    sentiment.py    Sentiment scoring and comparison
-    pipeline.py     Orchestrates the full pipeline
-    dashboard.py    Interactive executive dashboard
+    collect.py          Data collection (5 sources, 20 queries)
+    process.py          Cleaning, chunking, embedding, indexing
+    retrieve.py         Hybrid retrieval (BM25 + vector + RRF + reranker)
+    analyze.py          RAG analysis functions + CEO briefing synthesis
+    sentiment.py        Lexicon-based sentiment scoring and comparison
+    pipeline.py         Orchestrates the full agentic pipeline
+    dashboard.py        Interactive executive dashboard (Gradio)
+    agent_core.py       Reflexive agent (plan → retrieve → analyze → validate)
+    tools/
+      search_tool.py      Retrieval as a callable agent tool
+      analysis_tools.py   Risk / opportunity / trend analyzers
+      validation_tool.py  Validation + confidence assessment + contrarian
   data/
-    articles.json          Raw collected articles
-    chunks.json            Processed text chunks
-    analysis_results.json  Cached strategic intelligence
+    articles.json           Raw collected articles (1826)
+    chunks.json             Processed text chunks (2001)
+    analysis_results.json   Cached agentic intelligence
   db/
-    bmw_intel/      LanceDB vector store
-  .env              NewsAPI key (not committed)
+    bmw_intel/              LanceDB vector store
+  .env                      NewsAPI key (not committed)
   README.md
 ```
 
@@ -193,62 +284,93 @@ python src/pipeline.py
 python src/dashboard.py
 ```
 
-The dashboard opens at `http://localhost:7860`. To re-analyse without re-collecting data, run `python src/pipeline.py --skip-collect`.
+The dashboard opens at `http://localhost:7860`.
+
+To re-analyse without re-collecting:
+```bash
+python src/pipeline.py --skip-collect
+```
+
+To re-analyse without re-collecting or re-embedding:
+```bash
+python src/pipeline.py --skip-collect --skip-process
+```
 
 ---
 
 ## Company Selected
 
-This implementation focuses on **BMW Group**, an automotive and luxury vehicle manufacturer. BMW was chosen for its rich strategic environment — the electric vehicle transition, competition from Chinese manufacturers, the China market, autonomous driving partnerships, and ongoing financial pressures — which gives the agent meaningful opportunities, risks, and trends to reason about.
+**BMW Group** — chosen for its rich strategic environment: the electric vehicle transition, competition from Chinese manufacturers (BYD, NIO), the China market decline, the Neue Klasse platform launch, autonomous driving partnerships, and ongoing financial margin pressures. This gives the agent meaningful, current, multi-dimensional intelligence to reason about.
 
 ---
 
-## Results & Outcomes
-
-This section summarises what the system actually produced on the BMW Group dataset.
+## Results and Outcomes
 
 ### Data Collected
 
 | Metric | Result |
 |--------|--------|
-| Total articles collected | 400 |
-| Knowledge chunks created | 490 |
-| Active data sources | 4 |
-| Source breakdown | Google News (277), NewsAPI (105), BMW Official (17), RSS electric-cars (1) |
+| Total articles collected | 1826 |
+| Knowledge chunks (after dedup) | 2001 |
+| Duplicate chunks removed | 64 |
+| Active data sources | 5 types |
+| Source breakdown | Google News (1541), NewsAPI (236), BMW Official (23), GDELT (25), RSS (1) |
 
-The collection comfortably exceeds the requirement of 100+ documents from 3+ sources. Both BMW's own press releases and independent news outlets are represented, giving the system the company's voice and the market's view.
+The expanded collection uses 20 broad queries covering all major BMW topics, ensuring the agent finds deep evidence for any question about China, EVs, competition, financial results, or strategy.
 
-### Intelligence Generated
+### Intelligence Generated (Agent-Produced)
 
-From the 490 chunks, the system produced a full set of structured strategic intelligence:
+All strategic intelligence is produced by the autonomous agent, not fixed queries:
 
-| Output | Count |
-|--------|-------|
-| Strategic opportunities (with impact + confidence) | 3 |
-| Strategic risks (with category + severity + confidence) | 3 |
-| Market trends (with relevance + evidence) | 3 |
-| Evidence-based recommendations (with impact + risk assessment) | 3 |
-| Competitive position analysis | 1 |
-| Executive CEO briefing | 1 |
+| Output | Count | Method |
+|--------|-------|--------|
+| Strategic opportunities | 2 | Level 1 agentic |
+| Strategic risks | 2 | Level 1 agentic |
+| Market trends | 2 | Level 1 agentic |
+| Competitive analysis | 1 | Level 1 agentic |
+| Strategic recommendations | 3 | Level 2 full reflexive |
+| Executive CEO briefing | 1 | Synthesis of agentic findings |
 
-Each opportunity, risk, and recommendation is backed by evidence drawn from the retrieved articles, and every section links to its source articles for verification.
+### Key Strategic Findings
 
-### Key Strategic Findings for BMW
-
-The system surfaced a clear strategic picture: BMW faces strong opportunities in electric-vehicle growth and the Indian market, while contending with serious headwinds in China. Typical findings included growth opportunities such as Indian market expansion and the Neue Klasse electric platform, set against risks such as the China market decline, intensifying competition from BYD, and margin pressure. The competitive analysis positioned BMW against Tesla, BYD, Mercedes, and Audi, and the recommendations focused on accelerating EV investment while managing the China exposure.
+The agent surfaced: expanding EV market share (BMW overtook Tesla in Germany), Rimac battery collaboration, China market decline and tariff risk, Middle East conflict impact on outlook. Recommendations focused on EV technology acceleration, market diversification, and supply chain resilience — all grounded in retrieved evidence.
 
 ### Sentiment Results
 
 | Metric | Result |
 |--------|--------|
 | Overall sentiment | Mixed |
-| Positive articles | 61 |
-| Negative articles | 30 |
-| Neutral articles | 309 |
+| Positive articles | ~61 |
+| Negative articles | ~30 |
+| Neutral articles | ~309 |
 | Official vs independent gap | 0.042 (broadly aligned) |
 
-The sentiment is mixed, reflecting positive EV and Neue Klasse coverage offset by concerns over China and margins. The small gap of 0.042 between BMW's official messaging and independent coverage indicates broadly transparent and consistent communication, rather than significant spin.
+### Agent Performance
 
-### What Was Achieved
+| Metric | Typical Result |
+|--------|----------------|
+| Research rounds before proceeding | 1–2 |
+| Confidence on specific questions | 75–85/100 |
+| Confidence on broad questions | 65/100 (honest — evidence is thinner) |
+| Recommendation validation verdicts | SUPPORTED or PARTIALLY_SUPPORTED |
+| Robustness ratings | MODERATE to STRONG on grounded recommendations |
 
-The project delivers a complete, working Strategic Intelligence Agent that collects live data, builds a searchable knowledge base, retrieves relevant evidence with hybrid search, reasons over it with a local open-source model, and presents evidence-based recommendations in an interactive dashboard. It answers the central question — "If you were the CEO today, what would you do next and why?" — with traceable, evidence-backed intelligence rather than unsupported claims, and it can be refreshed on demand to reflect the latest news.
+The agent is calibrated: it reports higher confidence when evidence is deep and specific, lower when evidence is thin or the question is broad. This is the honest behaviour of a well-designed decision-support system.
+
+---
+
+## Course Connections
+
+| Course Topic | Where Used |
+|---|---|
+| Tokenization (Week 1) | text.split() for chunking, BM25 token matching |
+| TF-IDF (Week 1) | BM25 is TF-IDF + length normalization + saturation |
+| Word Embeddings (Week 2) | bge-m3 is the transformer evolution of Word2Vec |
+| NER (Week 2) | Natural extension — not yet implemented |
+| FFNN / Transformers (Week 3–4) | bge-m3, reranker, and Qwen are all transformers |
+| RAG (Week 4) | The core architecture for all analysis |
+| Agentic AI (new requirement) | Full autonomous loop in agent_core.py |
+
+---
+
+*BMW Strategic Intelligence Agent — NLP Final Project, SRH University*

@@ -38,15 +38,30 @@ def run_pipeline(skip_collect=False, skip_process=False):
     )
     from src.sentiment import compute_sentiment, sentiment_summary, compare_official_vs_independent
 
-    # Run specialist analyses first (CEO briefing depends on these)
-    opportunities   = analyze_opportunities()
-    risks           = analyze_risks()
-    trends          = analyze_trends()
-    competitors     = analyze_competitors()
-    recommendations = generate_recommendations()
+    # AGENT-POWERED analysis — each section produced by the autonomous agent
+    from src.agent_core import agent_analyze_section
 
-    # CEO briefing runs last — receives the other findings so it
-    # explicitly synthesizes them rather than re-deriving independently
+    print("  [agent] Producing opportunities autonomously...")
+    opportunities = agent_analyze_section(
+        "What are BMW's biggest strategic opportunities?", "opportunities")
+
+    print("  [agent] Producing risks autonomously...")
+    risks = agent_analyze_section(
+        "What are BMW's most serious strategic risks?", "risks")
+
+    print("  [agent] Producing trends autonomously...")
+    trends = agent_analyze_section(
+        "What are the key market and technology trends BMW must monitor?", "trends")
+
+    # Competitors and recommendations now also agentic
+    from src.agent_core import agent_analyze_competitors, agent_generate_recommendations
+
+    print("  [agent] Producing competitors autonomously...")
+    competitors = agent_analyze_competitors()
+
+    print("  [agent] Producing recommendations autonomously (full reflexive agent)...")
+    recommendations = agent_generate_recommendations()
+
     ceo_briefing = generate_ceo_briefing(
         opportunities=opportunities,
         risks=risks,
