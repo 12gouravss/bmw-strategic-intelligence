@@ -10,9 +10,6 @@ Everything runs on open-source models and local inference, with no paid LLM API.
 
 ![Dashboard demo](assets/demo.gif)
 
-*(Short walkthrough of the dashboard answering a strategy question. Replace this
-GIF with your own recording.)*
-
 ## What it produces
 
 From 1,826 collected news articles, the agent generates:
