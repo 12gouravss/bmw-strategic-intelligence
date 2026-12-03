@@ -1,5 +1,7 @@
 # BMW Strategic Intelligence Agent
 
+![CI](https://github.com/12gouravss/bmw-strategic-intelligence/actions/workflows/ci.yml/badge.svg)
+
 An AI agent that reads live news about the BMW Group, analyses it, and produces
 evidence-based recommendations for the question a strategy team actually asks:
 *"If you were the CEO today, what would you do next, and why?"*
