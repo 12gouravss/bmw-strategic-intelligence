@@ -154,6 +154,27 @@ A sample of what the agent produced on the collected news:
 - A retrieval-augmented analysis layer that turns evidence into opportunities, risks and recommendations using a local Qwen 2.5 14B model.
 - An agent loop with confidence-based re-planning and a contrarian self-critique.
 - A nine-tab Gradio dashboard that presents the findings.
+- Packaged it as a deployable service: FastAPI, Docker, GitHub Actions CI, MLflow tracking, and an AWS App Runner deploy.
+
+## From prototype to service (API, Docker, CI/CD, AWS)
+
+The agent above is the prototype. It is also packaged as a deployable service so it can run as production software, not just a notebook.
+
+- **API** — a FastAPI app (`api/`) exposes the results and the ask flow over HTTP: `/health`, `/analysis`, `/analysis/{section}` and `POST /ask`.
+- **Pluggable model backend** — the `LLM_BACKEND` environment variable selects `mock` (no model, used in the cloud and in tests), `ollama` (the local Qwen 2.5 14B) or `openai` (a hosted API). The same code runs cheaply in the cloud or at full power locally.
+- **Docker** — `Dockerfile` builds a small image that runs the API the same way everywhere.
+- **CI** — GitHub Actions (`.github/workflows/ci.yml`) runs the tests and builds the image on every push.
+- **Experiment tracking** — `scripts/track_experiment.py` logs retrieval runs (parameters and metrics) to MLflow.
+- **Deployment** — the deploy workflow pushes the image to Amazon ECR and AWS App Runner serves it. See `DEPLOYMENT.md`.
+
+```
+pip install -r requirements-api.txt
+uvicorn api.main:app --reload        # then open http://127.0.0.1:8000/docs
+
+# or with Docker
+docker build -t bmw-intel-api .
+docker run -p 8000:8000 bmw-intel-api
+```
 
 ## Limitations
 
