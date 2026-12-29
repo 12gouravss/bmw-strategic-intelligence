@@ -8,15 +8,16 @@ sys.path.append(".")
 
 import json
 import re
-import ollama
+
+from src.tracing import traced_chat
 
 MODEL = "qwen2.5:14b"
 
 
-def _ask_json(prompt, context):
+def _ask_json(prompt, context, step="analyse"):
     """Helper: ask the LLM and parse JSON, with graceful fallback."""
     full = f"{context}\n\n{prompt}"
-    response = ollama.chat(
+    response = traced_chat(step, 
         model=MODEL,
         messages=[
             {"role": "system", "content": "You are a precise strategic analyst. Respond with valid JSON only, no markdown fences, no preamble."},
@@ -52,7 +53,8 @@ def analyze_risks_tool(context):
         """From the evidence above, identify the key strategic RISKS.
 Return JSON: {"risks": [{"title": "...", "severity": "High/Medium/Low", "evidence": "specific fact"}]}
 Identify 2-3 risks grounded in the evidence.""",
-        context
+        context,
+        step="find risks"
     )
     if not data:
         data = {"risks": []}
@@ -65,7 +67,8 @@ def analyze_opportunities_tool(context):
         """From the evidence above, identify the key strategic OPPORTUNITIES.
 Return JSON: {"opportunities": [{"title": "...", "impact": "High/Medium/Low", "evidence": "specific fact"}]}
 Identify 2-3 opportunities grounded in the evidence.""",
-        context
+        context,
+        step="find opportunities"
     )
     if not data:
         data = {"opportunities": []}
@@ -78,7 +81,8 @@ def analyze_trends_tool(context):
         """From the evidence above, identify the key market TRENDS.
 Return JSON: {"trends": [{"title": "...", "relevance": "High/Medium/Low", "evidence": "specific fact"}]}
 Identify 2-3 trends grounded in the evidence.""",
-        context
+        context,
+        step="find trends"
     )
     if not data:
         data = {"trends": []}

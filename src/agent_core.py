@@ -16,9 +16,10 @@ sys.path.append(".")
 
 import json
 import re
-import ollama
+from functools import wraps
 
 from src.tools.search_tool import search_tool
+from src.tracing import note, step, traced_chat
 from src.tools.analysis_tools import (
     analyze_risks_tool, analyze_opportunities_tool, analyze_trends_tool
 )
@@ -31,9 +32,19 @@ CONFIDENCE_THRESHOLD = 70   # below this, the agent re-plans and searches again
 MAX_RESEARCH_ROUNDS = 2     # safety cap on re-planning loops
 
 
-def _ask(prompt, system="You are a strategic intelligence agent.", temperature=0.2):
+def recorded(function):
+    """Put everything a function does under one step."""
+    @wraps(function)
+    def inside(*args, **kwargs):
+        with step(function.__name__):
+            return function(*args, **kwargs)
+    return inside
+
+
+def _ask(prompt, system="You are a strategic intelligence agent.", temperature=0.2, name="ask"):
     """Plain LLM call helper."""
-    response = ollama.chat(
+    response = traced_chat(
+        name,
         model=MODEL,
         messages=[
             {"role": "system", "content": system},
@@ -44,9 +55,9 @@ def _ask(prompt, system="You are a strategic intelligence agent.", temperature=0
     return response["message"]["content"]
 
 
-def _ask_json(prompt, system="Respond with valid JSON only.", temperature=0.2):
+def _ask_json(prompt, system="Respond with valid JSON only.", temperature=0.2, name="ask"):
     """LLM call that parses JSON."""
-    text = _ask(prompt, system, temperature)
+    text = _ask(prompt, system, temperature, name)
     text = re.sub(r"```json|```", "", text).strip()
     try:
         return json.loads(text)
@@ -70,7 +81,8 @@ to answer this well? List 2-3 focused search queries you will run.
 Respond in JSON only:
 {{"plan": "a 1-2 sentence summary of your approach",
   "searches": ["query 1", "query 2", "query 3"]}}""",
-        system="You are a strategic planner. You think before acting. Respond with valid JSON only."
+        system="You are a strategic planner. You think before acting. Respond with valid JSON only.",
+        name="plan the searches"
     )
     if not plan:
         plan = {"plan": "Research the goal directly.", "searches": [goal]}
@@ -87,7 +99,9 @@ def gather_and_analyze(searches):
     search_log = []
 
     for query in searches:
-        result = search_tool(query)
+        with step("search", query=query):
+            result = search_tool(query)
+            note(results=result["num_results"], first=(result["chunks"] or [{}])[0].get("title"))
         all_context += f"\n\n--- Evidence for '{query}' ---\n{result['context']}"
         all_chunks.extend(result["chunks"])
         search_log.append({"query": query, "num_results": result["num_results"]})
@@ -134,7 +148,8 @@ Respond in JSON only, no other text:
   {{"action": "specific action 2", "rationale": "why, based on the findings"}},
   {{"action": "specific action 3", "rationale": "why, based on the findings"}}
 ]}}""",
-        system="You are a strategic advisor. You MUST return exactly 3 recommendations as valid JSON. No markdown, no preamble, just the JSON object."
+        system="You are a strategic advisor. You MUST return exactly 3 recommendations as valid JSON. No markdown, no preamble, just the JSON object.",
+        name="write recommendations"
     )
 
     # Robust extraction with fallback
@@ -150,7 +165,8 @@ GOAL: {goal}
 ANALYSIS: {findings_summary}
 
 Format each as: ACTION: <action> | RATIONALE: <why>""",
-        system="You are a strategic advisor. Give exactly 3 clear recommendations."
+        system="You are a strategic advisor. Give exactly 3 clear recommendations.",
+        name="write recommendations as text"
     )
 
     # Parse the text fallback into recommendation dicts
@@ -176,6 +192,14 @@ Format each as: ACTION: <action> | RATIONALE: <why>""",
 # THE MAIN REFLEXIVE LOOP — ties it all together
 # ─────────────────────────────────────────────────────────────
 def run_reflexive_agent(goal, verbose=True):
+    """Run the agent and record every step (see src/tracing.py)."""
+    with step("agent run", goal=goal):
+        result = _run_reflexive_agent(goal, verbose)
+        note(rounds=len(result["rounds"]), confidence=result["overall_confidence"])
+        return result
+
+
+def _run_reflexive_agent(goal, verbose):
     """
     The full reflexive agent. Returns a complete trace of its reasoning:
     plan, searches, analysis, confidence assessments, re-planning,
@@ -202,7 +226,8 @@ def run_reflexive_agent(goal, verbose=True):
         if verbose: print(f"\n[ROUND {round_num+1}] Searching: {searches_to_run}")
 
         # STEP 2+3: RETRIEVE + ANALYZE
-        context, chunks, search_log, analysis = gather_and_analyze(searches_to_run)
+        with step("research round", number=round_num + 1):
+            context, chunks, search_log, analysis = gather_and_analyze(searches_to_run)
         accumulated_context += context
         all_chunks.extend(chunks)
 
@@ -296,6 +321,7 @@ def run_reflexive_agent(goal, verbose=True):
 # then formats the result to match what the dashboard expects.
 # ─────────────────────────────────────────────────────────────
 
+@recorded
 def agent_analyze_section(goal, section_type, verbose=False):
     """
     Run the agentic process for one analysis section and return
@@ -374,6 +400,7 @@ def agent_analyze_section(goal, section_type, verbose=False):
         "agent_rounds": rounds_info  # shows it was agent-produced
     }
 
+@recorded
 def agent_analyze_competitors(verbose=False):
     """Agentic competitor analysis — agent plans, researches, and synthesizes."""
     goal = "How is BMW positioned against Tesla, BYD, Mercedes, and Audi?"
@@ -400,7 +427,8 @@ def agent_analyze_competitors(verbose=False):
     answer = _ask(
         f"Based on this evidence, compare BMW against Tesla, BYD, Mercedes, and Audi. "
         f"Be specific about EV strategy and market position.\n\n{accumulated_context}",
-        system="You are a competitive intelligence analyst."
+        system="You are a competitive intelligence analyst.",
+        name="compare competitors"
     )
     return {"type": "competitors", "answer": answer, "sources": _extract_sources(all_chunks)}
 

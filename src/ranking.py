@@ -23,7 +23,7 @@ def clean_words(text):
             continue
         if len(word) > 4 and word.endswith("ies"):
             word = word[:-3] + "y"
-        elif len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        elif len(word) > 2 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
             word = word[:-1]
         out.append(word)
     return out

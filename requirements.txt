@@ -1,0 +1,13 @@
+-r requirements-api.txt
+sentence-transformers>=4.1
+lancedb
+numpy
+ollama
+gradio
+plotly
+requests
+feedparser
+python-dotenv
+tqdm
+opentelemetry-sdk>=1.30
+opentelemetry-exporter-otlp-proto-http>=1.30

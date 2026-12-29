@@ -6,3 +6,4 @@ db/
 .vscode/
 src/dashboard_backup.py
 mlruns/
+traces/

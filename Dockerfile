@@ -6,6 +6,7 @@ COPY requirements-api.txt .
 RUN pip install --no-cache-dir -r requirements-api.txt
 
 COPY api/ api/
+COPY src/ranking.py src/ranking.py
 COPY data/analysis_results.json data/analysis_results.json
 COPY data/chunks.json data/chunks.json
 

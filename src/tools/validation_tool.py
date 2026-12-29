@@ -9,7 +9,8 @@ sys.path.append(".")
 
 import json
 import re
-import ollama
+
+from src.tracing import traced_chat
 
 MODEL = "qwen2.5:14b"
 
@@ -42,7 +43,7 @@ Respond in JSON only:
   "reasoning": "why you reached this verdict",
   "supporting_evidence": "the specific fact that supports it, or 'none found'"}}"""
 
-    response = ollama.chat(
+    response = traced_chat("check evidence for a recommendation", 
         model=MODEL,
         messages=[
             {"role": "system", "content": "You are a rigorous auditor. You respond with valid JSON only. You are skeptical and evidence-driven."},
@@ -97,7 +98,7 @@ Respond in JSON only:
   "gaps": "what is still missing, or 'none' if sufficient",
   "next_search": "if insufficient, ONE specific search query to fill the biggest gap, or 'none'"}}"""
 
-    response = ollama.chat(
+    response = traced_chat("judge own confidence", 
         model=MODEL,
         messages=[
             {"role": "system", "content": "You are a self-aware research assistant. Your confidence score and sufficient flag must be consistent: sufficient is true only when confidence is 70 or above. Respond with valid JSON only."},
@@ -142,7 +143,7 @@ Respond in JSON only:
   "blind_spot": "what the recommendation overlooks",
   "robustness": "Rate STRONG if the recommendation holds up well despite your critique, MODERATE if it has notable weaknesses but remains reasonable, WEAK only if your critique seriously undermines it"}}"""
 
-    response = ollama.chat(
+    response = traced_chat("argue against it", 
         model=MODEL,
         messages=[
             {"role": "system", "content": "You are a fair but rigorous strategy critic. You stress-test ideas and rate robustness honestly — not everything is weak. Strong recommendations grounded in solid evidence should be rated STRONG or MODERATE; reserve WEAK for recommendations your critique seriously undermines. Respond with valid JSON only."},

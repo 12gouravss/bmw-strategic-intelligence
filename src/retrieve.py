@@ -1,92 +1,70 @@
 import json
-import numpy as np
-import lancedb
+from functools import lru_cache
 from pathlib import Path
-from sentence_transformers import SentenceTransformer, CrossEncoder
-from rank_bm25 import BM25Okapi
+
+from src.ranking import KeywordIndex, fuse
 
 DB_DIR = Path("./db")
 DATA_DIR = Path("./data")
 EMBED_MODEL = "BAAI/bge-m3"
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
-
-# Load models once when the module is imported (reused for every query)
-embedder = SentenceTransformer(EMBED_MODEL)
-reranker = CrossEncoder(RERANK_MODEL)
+CANDIDATES = 10
 
 
-# Load the chunked text (BM25 needs raw text, not vectors)
+# The models are big, so they load on first use and are then kept.
+@lru_cache(maxsize=1)
+def embedder():
+    from sentence_transformers import SentenceTransformer
+    return SentenceTransformer(EMBED_MODEL)
+
+
+@lru_cache(maxsize=1)
+def reranker():
+    from sentence_transformers import CrossEncoder
+    return CrossEncoder(RERANK_MODEL)
+
+
+# Keyword search needs the raw text, not vectors
 def load_chunks():
     with open(DATA_DIR / "chunks.json") as f:
         return json.load(f)
 
 
-def build_bm25(chunks):
-    tokenized = [c["text"].lower().split() for c in chunks]
-    return BM25Okapi(tokenized) # improved version of TF-IDF
+# The keyword index is built once per version of the file, not once per question
+@lru_cache(maxsize=1)
+def _keyword_index(changed):
+    return KeywordIndex(load_chunks())
 
 
-# Stage 1A: keyword search using BM25
-def bm25_search(query, chunks, bm25, top_k=10):
-    tokens = query.lower().split()
-    scores = bm25.get_scores(tokens)
-    scores = [max(s, 0) for s in scores]   # clamp negatives to 0
-
-    ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k]
-    return [(scores[i], chunks[i]) for i in ranked if scores[i] > 0]
+def keyword_index():
+    return _keyword_index((DATA_DIR / "chunks.json").stat().st_mtime_ns)
 
 
 # Stage 1B: VECTOR semantic search using vector similarity in LanceDB
 def vector_search(query, top_k=10):
-    query_vec = embedder.encode(query, normalize_embeddings=True).tolist()
+    import lancedb
+    query_vec = embedder().encode(query, normalize_embeddings=True).tolist()
     db = lancedb.connect(str(DB_DIR / "bmw_intel"))
     table = db.open_table("bmw_chunks")
     return table.search(query_vec).limit(top_k).to_list()
 
 
-# Stage 2: merge the two rankings with Reciprocal Rank Fusion
-def reciprocal_rank_fusion(bm25_results, vector_results, k=60):
-    # RRF gives each result a score of 1/(k + rank). A chunk that ranks
-    # well in both searches gets a higher combined score.
-    scores = {}
-
-    for rank, (_, chunk) in enumerate(bm25_results):
-        doc_id = chunk["id"]
-        if doc_id not in scores:
-            scores[doc_id] = {"chunk": chunk, "rrf": 0.0}
-        scores[doc_id]["rrf"] += 1.0 / (k + rank + 1)
-
-    for rank, chunk in enumerate(vector_results):
-        doc_id = chunk["id"]
-        if doc_id not in scores:
-            scores[doc_id] = {"chunk": chunk, "rrf": 0.0}
-        scores[doc_id]["rrf"] += 1.0 / (k + rank + 1)
-
-    ranked = sorted(scores.values(), key=lambda x: x["rrf"], reverse=True)
-    return [r["chunk"] for r in ranked]
-
-
-# Stage 3: RE-RANK(CROSS ENCODER) the fused candidates for final precision
+# Stage 3: rerank the merged candidates. Question and text are read together.
 def rerank(query, chunks, top_n=5):
     if not chunks:
         return []
-    pairs = [(query, c["text"]) for c in chunks] #each (query, chunk) pair fed to the cross-encoder together.
-    scores = reranker.predict(pairs)
+    scores = reranker().predict([(query, c["text"]) for c in chunks])
     ranked = sorted(zip(scores, chunks), key=lambda x: x[0], reverse=True)
     return [c for _, c in ranked[:top_n]]
 
 
-# Full hybrid retrieval: BM25 + vector+ RRF +r erank
-def retrieve(query, top_k=10, rerank_top=5):
-    chunks = load_chunks()
-    bm25 = build_bm25(chunks)
-
-    bm25_results = bm25_search(query, chunks, bm25, top_k=top_k)   # Stage 1A
-    vector_results = vector_search(query, top_k=top_k)            # Stage 1B
-    fused = reciprocal_rank_fusion(bm25_results, vector_results)  # Stage 2
-    final = rerank(query, fused[:top_k], top_n=rerank_top)        # Stage 3
-
-    return final
+# Keyword search + vector search, merged and reranked.
+# The number of candidates comes from evaluation/evaluate.py.
+def retrieve(query, top_k=CANDIDATES, rerank_top=5):
+    by_words = keyword_index().search(query, top_k)      # Stage 1A
+    by_meaning = vector_search(query, top_k)             # Stage 1B
+    merged = fuse(by_words, by_meaning)                  # Stage 2
+    return rerank(query, merged[:top_k], top_n=rerank_top)  # Stage 3
 
 
 # Turn retrieved chunks into a context string for the LLM

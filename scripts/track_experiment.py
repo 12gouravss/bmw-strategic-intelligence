@@ -21,7 +21,7 @@ QUERIES = [
 def main(top_k=5):
     mlflow.set_experiment("bmw-retrieval")
     with mlflow.start_run():
-        chunks, _ = retriever._index()
+        chunks = retriever._index().chunks
         mlflow.log_param("retriever", "bm25")
         mlflow.log_param("top_k", top_k)
         mlflow.log_param("n_chunks", len(chunks))
