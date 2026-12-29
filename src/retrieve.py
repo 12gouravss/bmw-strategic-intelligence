@@ -9,6 +9,7 @@ DATA_DIR = Path("./data")
 EMBED_MODEL = "BAAI/bge-m3"
 RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
 CANDIDATES = 10
+SEARCH = "meaning"     # or "both": keywords and meaning, then the reranker. See evaluation/evaluate.py
 
 
 # The models are big, so they load on first use and are then kept.
@@ -58,9 +59,10 @@ def rerank(query, chunks, top_n=5):
     return [c for _, c in ranked[:top_n]]
 
 
-# Keyword search + vector search, merged and reranked.
-# The number of candidates comes from evaluation/evaluate.py.
-def retrieve(query, top_k=CANDIDATES, rerank_top=5):
+# On the evaluation questions, meaning alone was as good as the full chain and roughly ten times faster.
+def retrieve(query, top_k=CANDIDATES, rerank_top=5, how=None):
+    if (how or SEARCH) == "meaning":
+        return vector_search(query, rerank_top)
     by_words = keyword_index().search(query, top_k)      # Stage 1A
     by_meaning = vector_search(query, top_k)             # Stage 1B
     merged = fuse(by_words, by_meaning)                  # Stage 2

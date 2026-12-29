@@ -71,17 +71,17 @@ The pipeline runs in four stages, then the agent sits on top of them.
    and removes near-duplicates (chunks more than 92% similar are dropped). 1,826
    articles become about 2,001 unique chunks.
 3. **Retrieve** (`retrieve.py`) — embeds the chunks with bge-m3 into a LanceDB
-   store, and answers a query with hybrid retrieval: BM25 keyword search and
-   vector search, combined with Reciprocal Rank Fusion, then reranked with a
-   cross-encoder (bge-reranker-v2-m3) so the most relevant evidence rises to the
-   top.
+   store and searches by meaning. A longer chain is also built in: BM25 keyword
+   search and vector search, combined with Reciprocal Rank Fusion, then reranked
+   with a cross-encoder (bge-reranker-v2-m3). I measured both, see
+   [How good is the search?](#how-good-is-the-search)
 4. **Analyse** (`analyze.py`, `sentiment.py`) — a retrieval-augmented generation
    step asks Qwen 2.5 14B to turn the retrieved evidence into opportunities,
    risks, trends and recommendations, with a lexicon-based sentiment score.
 
 The agent (`agent_core.py`) runs this as a loop rather than a single pass. It
 writes its own search queries, scores its confidence in what it found, re-plans
-and searches again (up to two more rounds) when confidence is below 70, then
+and searches once more when confidence is below 70, then
 validates each recommendation and runs a contrarian critique against its own
 conclusions before presenting them.
 
@@ -96,7 +96,8 @@ industry RSS feeds, and GDELT.
 - Embeddings: bge-m3 (1024-dim); reranker: bge-reranker-v2-m3
 - Vector store: LanceDB; keyword search: rank-bm25
 - sentence-transformers, ollama
-- Collection: requests, beautifulsoup4, feedparser, pandas
+- Collection: requests, feedparser
+- Tracing: OpenTelemetry (works with Langfuse and Jaeger)
 - Interface: Gradio and Plotly
 
 ## Project structure
@@ -105,22 +106,89 @@ industry RSS feeds, and GDELT.
 src/
   collect.py          Gather articles from the news sources
   process.py          Clean, chunk and deduplicate
-  retrieve.py         Embeddings, LanceDB, hybrid retrieval and reranking
+  ranking.py          Keyword search and rank fusion, shared with the API
+  retrieve.py         Search in LanceDB, with optional merging and reranking
   analyze.py          RAG analysis into opportunities, risks, recommendations
   sentiment.py        Lexicon-based sentiment scoring
   agent_core.py       The agent loop: query, confidence, re-plan, critique
+  tracing.py          Records every step: time, tokens, results
   pipeline.py         Runs collect -> process -> analyse end to end
   dashboard.py        Gradio dashboard
   tools/
     search_tool.py
     analysis_tools.py
     validation_tool.py
+evaluation/
+  questions.json      81 questions with their right articles
+  evaluate.py         Measures the search methods
+results/
+  retrieval.json      Every answer of the last measurement
 data/
   articles.json
   chunks.json
   analysis_results.json
 db/bmw_intel/         LanceDB vector store (built on first run)
 ```
+
+## How good is the search?
+
+A wrong search leads to wrong advice, so I measured it. I wrote 81 questions about the saved articles: 66 with known right articles
+(half use the words of the headline, half use other words) and 15 that the articles cannot answer.
+I chose the settings on 27 questions and report the other 54 here. 44 of these have an answer.
+
+| Search | Right article in the first 5 | On place 1 | MRR (95 % range) | nDCG@5 | Median time |
+| --- | --- | --- | --- | --- | --- |
+| Keywords (BM25), as it was before | 61% | 45% | 0.52 (0.38–0.66) | 0.48 | 1 ms |
+| Keywords, with cleaned words | 70% | 57% | 0.62 (0.48–0.75) | 0.59 | under 1 ms |
+| **Meaning (bge-m3)** | **91%** | **82%** | **0.85 (0.74–0.94)** | **0.83** | **0.2 s** |
+| Keywords and meaning | 86% | 66% | 0.74 (0.61–0.85) | 0.73 | 0.2 s |
+| Both and reranker, as it was before | 91% | 80% | 0.85 (0.75–0.94) | 0.82 | 3.7 s |
+| Both and reranker, cleaned words | 89% | 80% | 0.84 (0.73–0.93) | 0.82 | 2.2 s |
+| Both and reranker, 30 candidates | 95% | 80% | 0.85 (0.75–0.94) | 0.85 | 11.7 s |
+
+**The simple search was as good as the long chain.** I had built keywords, meaning and a reranker together, because that is the usual advice.
+Here, adding the keywords made the results worse, and the slow reranker only repaired that. The difference between the long chain and
+meaning alone is 0.00 (range −0.05 to 0.06). So the agent now searches by meaning only. The long chain is still in the code (`how="both"`), and the saved analysis in the dashboard was made with it.
+
+- **Other words are the hard part.** When a question uses other words than the headline, keywords found the article in 35% of cases, meaning in 83%.
+- **Questions without an answer.** A minimum score of the reranker refused all 10, but also a third of the good questions. That is too strict, so I do not use it.
+- **The API** in the cloud runs without a model and uses the keywords with cleaned words.
+
+The numbers fit this set of about 400 articles, many of them only headlines. With more texts or product codes, keywords can help again.
+The times come from GitHub's computers without a graphics card, and these are not all equally fast. All answers are in `results/retrieval.json`.
+
+```
+pip install -r requirements-dev.txt
+python evaluation/evaluate.py --keyword     # the keyword methods, one second
+python evaluation/evaluate.py               # all methods, downloads the models
+```
+
+On GitHub, start *Measure the search* under *Actions*. The tests stop a change that makes the keyword search clearly worse.
+
+## What the agent does, step by step
+
+Every run writes a record: each step with its time, its tokens and its result.
+
+```
+python -m src.tracing        # shows the newest run
+```
+
+I looked at one full run with a small model (Qwen2.5 3B) on a computer without a graphics card. It took 12 minutes, 14 model calls and 4 searches:
+
+| Step | Share of the time |
+| --- | --- |
+| Arguing against its own recommendations | 29% |
+| Checking the evidence for each recommendation | 24% |
+| Risks, opportunities and trends | 25% |
+| Judging its confidence | 9% |
+| Writing recommendations | 7% |
+| Searching | 5% |
+| Planning | 2% |
+
+So the agent spends more than half of its time checking its own three recommendations. That is where a faster setup would help most, not in the search.
+This was measured before the search became simpler. The 14B model has other times.
+
+The records follow the OpenTelemetry standard. Set `OTEL_EXPORTER_OTLP_ENDPOINT` to send them to a tool such as Langfuse or Jaeger.
 
 ## Results
 
@@ -155,7 +223,8 @@ A sample of what the agent produced on the collected news:
 
 - A multi-source news collection pipeline (NewsAPI, Google News, GDELT, RSS feeds and the BMW site).
 - Text cleaning, 50-word chunking and semantic deduplication of near-identical content.
-- Hybrid retrieval combining BM25 keyword search and bge-m3 vector search, fused with Reciprocal Rank Fusion and reranked with a cross-encoder.
+- Vector search with bge-m3, and a hybrid chain with BM25, Reciprocal Rank Fusion and a cross-encoder reranker, compared on 81 questions.
+- Records of every agent step in the OpenTelemetry format.
 - A retrieval-augmented analysis layer that turns evidence into opportunities, risks and recommendations using a local Qwen 2.5 14B model.
 - An agent loop with confidence-based re-planning and a contrarian self-critique.
 - A nine-tab Gradio dashboard that presents the findings.

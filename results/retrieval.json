@@ -242,15 +242,15 @@
    "ms_p95": 13197.0
   }
  },
- "chosen_on_tune": "both + reranker, 10 candidates, split at spaces",
+ "chosen_on_tune": "meaning (bge-m3)",
  "comparisons": [
   {
    "from": "keyword, split at spaces",
-   "to": "both + reranker, 10 candidates, split at spaces",
-   "mrr": 0.327,
+   "to": "meaning (bge-m3)",
+   "mrr": 0.331,
    "range": [
-    0.209,
-    0.449
+    0.212,
+    0.456
    ]
   },
   {
@@ -264,11 +264,20 @@
   },
   {
    "from": "both + reranker, 10 candidates, split at spaces",
-   "to": "both + reranker, 10 candidates, split at spaces",
-   "mrr": 0.0,
+   "to": "meaning (bge-m3)",
+   "mrr": 0.004,
    "range": [
-    0.0,
-    0.0
+    -0.051,
+    0.062
+   ]
+  },
+  {
+   "from": "meaning (bge-m3)",
+   "to": "both + reranker, 30 candidates",
+   "mrr": -0.001,
+   "range": [
+    -0.059,
+    0.056
    ]
   }
  ],

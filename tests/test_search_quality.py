@@ -54,4 +54,5 @@ def test_parts_can_be_joined(tmp_path):
     evaluate.finish(rows, CHUNKS, tmp_path / "all.json")
     result = json.loads((tmp_path / "all.json").read_text())
     assert result["comparisons"][2]["mrr"] == 0
+    assert evaluate.choose({"a": {"mrr": .9, "ms_median": 50}, "b": {"mrr": .895, "ms_median": 5}, "c": {"mrr": .5, "ms_median": 1}}) == "b"
     assert 0 <= result["no_answer"]["unanswerable_refused"] <= 1

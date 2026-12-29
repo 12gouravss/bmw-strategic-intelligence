@@ -163,26 +163,32 @@ def no_answer(rows, method):
             "unanswerable_refused": round(refused, 3), "answerable": n, "unanswerable": m}
 
 
+def choose(tune, close=0.01):
+    """The fastest method among those that are as good as the best one on the tune questions."""
+    best = max(s["mrr"] for s in tune.values())
+    return min((n for n in tune if tune[n]["mrr"] >= best - close), key=lambda n: tune[n]["ms_median"])
+
+
 def table(result):
     lines = ["| Search | Right article in the first 5 | On place 1 | MRR (95 % range) | nDCG@5 | Median time |",
              "| --- | --- | --- | --- | --- | --- |"]
     for name, s in result["test"].items():
-        lines.append(f"| {name} | {s['hit']:.0%} | {s['first']:.0%} | {s['mrr']:.2f} "
+        hit, first = (round(s[m] * s["questions"]) / s["questions"] for m in ("hit", "first"))
+        lines.append(f"| {name} | {hit:.0%} | {first:.0%} | {s['mrr']:.2f} "
                      f"({s['mrr_range'][0]:.2f}–{s['mrr_range'][1]:.2f}) | {s['ndcg']:.2f} | {s['ms_median']:.0f} ms |")
     return "\n".join(lines)
 
 
 def finish(rows, chunks, out):
     result = {"chunks": len(chunks), "tune": summary(rows, "tune"), "test": summary(rows, "test")}
-    current = "both + reranker, 10 candidates, split at spaces"
+    before = "both + reranker, 10 candidates, split at spaces"
     if len(result["test"]) == sum(map(len, PARTS.values())):  # every method was measured
-        chosen = max((n for n in result["tune"] if n.startswith("both + reranker")),
-                     key=lambda n: result["tune"][n]["mrr"])
+        chosen = choose(result["tune"])
         result["chosen_on_tune"] = chosen
-        result["comparisons"] = [compare(rows, "keyword, split at spaces", current),
-                                 compare(rows, "both, no reranker", chosen),
-                                 compare(rows, current, chosen)]
-        result["no_answer"] = no_answer(rows, chosen)
+        result["comparisons"] = [compare(rows, a, b) for a, b in (
+            ("keyword, split at spaces", chosen), ("both, no reranker", before), (before, chosen),
+            (chosen, "both + reranker, 30 candidates"))]
+        result["no_answer"] = no_answer(rows, before)       # needs the score of the reranker
     result["rows"] = rows
     Path(out).parent.mkdir(exist_ok=True)
     Path(out).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
