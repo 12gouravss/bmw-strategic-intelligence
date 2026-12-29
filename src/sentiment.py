@@ -1,3 +1,4 @@
+import html
 import os
 import sys
 sys.path.append(".")
@@ -34,16 +35,21 @@ def score_text(text):
     return (pos - neg) / total
 
 
+def score_articles(articles):
+    """The word list, or with TONE=model the trained model, which reads only the headline because it learned from single sentences."""
+    if os.getenv("TONE") == "model":
+        from tone.read import scores
+        return scores([html.unescape(a.get("title", "")) for a in articles])
+    return [score_text(a.get("title", "") + " " + a.get("text", "")) for a in articles]
+
+
 # Stage 2: Compute quantitative sentiment across all articles
 def compute_sentiment():
     articles = json.load(open(DATA_DIR / "articles.json"))
 
-    scores = []
+    scores = score_articles(articles)
     by_source = defaultdict(list)
-    for a in articles:
-        text = a.get("title", "") + " " + a.get("text", "")
-        score = score_text(text)
-        scores.append(score)
+    for a, score in zip(articles, scores):
         by_source[a.get("source", "unknown")].append(score)
 
     avg = sum(scores) / len(scores) if scores else 0
@@ -75,9 +81,7 @@ def compare_official_vs_independent():
     official_scores = []
     independent_scores = []
 
-    for a in articles:
-        text = a.get("title", "") + " " + a.get("text", "")
-        score = score_text(text)
+    for a, score in zip(articles, score_articles(articles)):
         source = a.get("source", "")
 
         if "bmw-official" in source:

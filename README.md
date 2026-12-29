@@ -109,8 +109,9 @@ src/
   ranking.py          Keyword search and rank fusion, shared with the API
   retrieve.py         Search in LanceDB, with optional merging and reranking
   analyze.py          RAG analysis into opportunities, risks, recommendations
-  sentiment.py        Lexicon-based sentiment scoring
+  sentiment.py        Sentiment by word list or trained model
   agent_core.py       The agent loop: query, confidence, re-plan, critique
+  agent_team.py       The same as a team with LangGraph
   tracing.py          Records every step: time, tokens, results
   pipeline.py         Runs collect -> process -> analyse end to end
   dashboard.py        Gradio dashboard
@@ -121,6 +122,10 @@ src/
 evaluation/
   questions.json      81 questions with their right articles
   evaluate.py         Measures the search methods
+  compare_agents.py   Single agent against the team
+tone/
+  train.py            Fine-tuning with LoRA and the comparison
+  read.py             Reads the tone with the trained model
 results/
   retrieval.json      Every answer of the last measurement
 data/
@@ -189,6 +194,37 @@ So the agent spends more than half of its time checking its own three recommenda
 This was measured before the search became simpler. The 14B model has other times.
 
 The records follow the OpenTelemetry standard. Set `OTEL_EXPORTER_OTLP_ENDPOINT` to send them to a tool such as Langfuse or Jaeger.
+
+## Reading the tone of news with a fine-tuned model
+
+The first version counted good and bad words. That goes wrong easily: "BMW profit down by a quarter" was good news, because of the word "profit".
+So I trained a small language model (SmolLM2, 135 million numbers) with **LoRA** (`tone/train.py`). The model itself stays frozen,
+and only a small addition learns: 0.3% of the numbers, a file of 1.9 MB, 35 minutes without a graphics card.
+
+It learned from 2,948 sentences of the public Financial PhraseBank. 420 others chose the best training round. The final check used
+843 sentences it had never seen, and 93 BMW headlines from this project:
+
+| Method | F1 on 843 news sentences | F1 on 93 BMW headlines |
+| --- | --- | --- |
+| Counting words (before) | 0.42 | 0.43 |
+| TF-IDF and logistic regression | 0.78 | 0.50 |
+| **Small language model with LoRA** | 0.85 | 0.70 |
+
+F1 counts bad, neutral and good news equally. With 93 headlines it can be off by about 0.1.
+The labels of these headlines are a first draft and still need a check by a second person.
+
+- Of the 43 headlines that were really good or bad news, the word list got 8 right and the trained model 32.
+- It still makes typical mistakes. News about technology often sounds good to it, and it does not always understand who is meant:
+  "Tesla faces new threats from BMW" was bad news for it.
+
+```
+pip install peft
+python tone/read.py "BMW profit down by a quarter in Q1"
+TONE=model python src/pipeline.py      # the dashboard uses the model instead of the word list
+```
+
+The training data may only be used without commercial purpose (CC BY-NC-SA 3.0), and so may the trained addition.
+The word list stays the default, and the live demo still shows its result.
 
 ## A team instead of one agent
 
@@ -280,7 +316,7 @@ docker run -p 8000:8000 bmw-intel-api
 
 ## Limitations
 
-- Sentiment is lexicon-based, so it misses sarcasm and context.
+- The default sentiment counts words, so it misses context. The trained model is better, but also makes mistakes.
 - The analysis reflects whatever is in the news window collected; it is not a
   forecast.
 - Running the full pipeline needs a local 14B model, which is heavy on an

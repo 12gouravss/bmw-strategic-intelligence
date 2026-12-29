@@ -31,3 +31,22 @@ def test_bmw_headlines_belong_to_articles():
     known = {a["id"] for a in json.loads(Path("data/articles.json").read_text())}
     assert len({r["text"] for r in own}) == len(own) >= 90
     assert all(r["article_id"] in known and r["tone"] in t.TONES for r in own)
+
+
+def test_the_dashboard_can_use_the_trained_model(monkeypatch):
+    import types
+    import sys
+    from src import sentiment
+    before = sentiment.compute_sentiment()
+    monkeypatch.setitem(sys.modules, "tone.read", types.SimpleNamespace(scores=lambda texts: [-1.0] * len(texts)))
+    assert sentiment.compute_sentiment() == before                       # the word list stays the default
+    monkeypatch.setenv("TONE", "model")
+    result = sentiment.compute_sentiment()
+    assert result["negative_count"] == result["total"] == before["total"]
+
+
+def test_the_numbers_in_the_readme():
+    r = json.loads(Path("tone/results/smollm2-135m.json").read_text())["results"]
+    text = Path("README.md").read_text()
+    for method in ("word list", "TF-IDF and logistic regression", "SmolLM2-135M-Instruct, LoRA"):
+        assert f"{r[method]['test']['f1']:.2f} | {r[method]['bmw']['f1']:.2f}" in text

@@ -19,6 +19,30 @@ jobs:
       - name: Run tests
         run: pytest -q
 
+  tone-model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers==4.57.1" "peft==0.17.1" numpy
+      - name: The trained model gives the saved answers
+        run: |
+          python - <<'PY'
+          import json
+          from tone.read import scores
+          rows = json.load(open("tone/bmw_headlines.json"))
+          saved = json.load(open("tone/results/smollm2-135m.json"))["guesses"]["SmolLM2-135M-Instruct, LoRA"]["bmw"]
+          clear = [(r["text"], g) for r, g in zip(rows, saved) if g != "neutral"]
+          wrong = [t for (t, g), s in zip(clear, scores([t for t, _ in clear])) if (s > 0) != (g == "positive")]
+          print(len(clear), "headlines, different:", wrong)
+          assert not wrong
+          PY
+      - run: python tone/read.py "BMW profit down by a quarter in Q1" "BMW wins major engine contract"
+
   docker-build:
     runs-on: ubuntu-latest
     needs: test
