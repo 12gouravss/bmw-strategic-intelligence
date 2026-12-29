@@ -1,0 +1,1167 @@
+[
+ {
+  "id": "q01",
+  "split": "test",
+  "kind": "other words",
+  "question": "How far can the fuel cell SUV drive on one fill?",
+  "answers": [
+   {
+    "article_id": "85f33d12562d",
+    "title": "BMW’s new hydrogen tank design delivers 750 km range for iX5 - Electric & Hybrid Vehicle Technology Internatio"
+   },
+   {
+    "article_id": "23ecc15c5dd9",
+    "title": "BMW reworks iX5 hydrogen tanks to boost range to 750km - gasworld"
+   },
+   {
+    "article_id": "c11126be3e5c",
+    "title": "BMW iX5 Hydrogen Gets New Flat Tank System, Range Up to 750 km - bmwblog"
+   }
+  ]
+ },
+ {
+  "id": "q02",
+  "split": "test",
+  "kind": "same words",
+  "question": "When does BMW start series production of hydrogen fuel cell cars?",
+  "answers": [
+   {
+    "article_id": "3562688ca724",
+    "title": "BMW Confirms Hydrogen Fuel Cell EV Production For 2028 - Forbes"
+   },
+   {
+    "article_id": "490d5fc57f0c",
+    "title": "Hydrogen high tech at the BMW Group: start of series production in 2028 is getting closer. - BMW Group"
+   },
+   {
+    "article_id": "8b30ef538701",
+    "title": "Why BMW’s Hydrogen Comeback Matters: Inside the 2028 iX5 Hydrogen - Autoblog"
+   }
+  ]
+ },
+ {
+  "id": "q03",
+  "split": "tune",
+  "kind": "other words",
+  "question": "What public money did the company get for its fuel cell work?",
+  "answers": [
+   {
+    "article_id": "afd42ac44d4e",
+    "title": "BMW Gets €273 Million Funding To Develop Hydrogen Fuel Cell - bmwblog"
+   }
+  ]
+ },
+ {
+  "id": "q04",
+  "split": "tune",
+  "kind": "same words",
+  "question": "Which BMW plant produces the hydrogen Energy Master?",
+  "answers": [
+   {
+    "article_id": "aa513551150f",
+    "title": "BMW Landshut Plant Produces Hydrogen Energy Master - Fuel Cells Works"
+   },
+   {
+    "article_id": "d9ff80657071",
+    "title": "BMW Is Building Its Hydrogen Control Unit In-House For The First Time - bmwblog"
+   }
+  ]
+ },
+ {
+  "id": "q05",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which factory in Austria will make fuel cells?",
+  "answers": [
+   {
+    "article_id": "32358ca41ccf",
+    "title": "BMW Steyr Plant Converts to Hydrogen Fuel Cell Production - Fuel Cells Works"
+   }
+  ]
+ },
+ {
+  "id": "q06",
+  "split": "test",
+  "kind": "same words",
+  "question": "Why is BMW dropping Level 3 self-driving?",
+  "answers": [
+   {
+    "article_id": "d5077b25e900",
+    "title": "BMW Explains Why It’s Dropping Level 3 Self-Driving Tech - bmwblog"
+   },
+   {
+    "article_id": "f909b1341c7e",
+    "title": "BMW and Mercedes Just Proved Tesla Was Right About Self Driving - Autoblog"
+   },
+   {
+    "article_id": "6cf6896cee2f",
+    "title": "Report: BMW Backs Off Eyes-Off Self-Driving - Kelley Blue Book"
+   },
+   {
+    "article_id": "41ef277f9f3a",
+    "title": "Following Mercedes, BMW also abandons Level 3 automated driving - electrive.com"
+   },
+   {
+    "article_id": "b9b2800eae66",
+    "title": "BMW Removes Level 3 Self-Driving Tech From New 7-Series - Carscoops"
+   },
+   {
+    "article_id": "f065340d0fc5",
+    "title": "BMW will scrap Level 3 ‘eyes-off’ automated driving in face-lifted 7 Series - Automotive News"
+   },
+   {
+    "article_id": "08ef3901d226",
+    "title": "BMW drops Level 3 ADAS as industry backing ebbs away - Automotive World"
+   },
+   {
+    "article_id": "a70e072042e4",
+    "title": "Autonomous Driving News: Tesla Sues, BMW Bails - CleanTechnica"
+   },
+   {
+    "article_id": "609808790814",
+    "title": "BMW 7 Series Facelift Losing Level 3 Autonomous Driving Tech: Report - bmwblog"
+   }
+  ]
+ },
+ {
+  "id": "q07",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which luxury sedan loses the feature that lets the driver look away from the road?",
+  "answers": [
+   {
+    "article_id": "b9b2800eae66",
+    "title": "BMW Removes Level 3 Self-Driving Tech From New 7-Series - Carscoops"
+   },
+   {
+    "article_id": "f065340d0fc5",
+    "title": "BMW will scrap Level 3 ‘eyes-off’ automated driving in face-lifted 7 Series - Automotive News"
+   },
+   {
+    "article_id": "609808790814",
+    "title": "BMW 7 Series Facelift Losing Level 3 Autonomous Driving Tech: Report - bmwblog"
+   }
+  ]
+ },
+ {
+  "id": "q08",
+  "split": "tune",
+  "kind": "other words",
+  "question": "Which chip maker wrote driver assistance software together with the Munich carmaker?",
+  "answers": [
+   {
+    "article_id": "4f3c1169ab4a",
+    "title": "Qualcomm and BMW Group Unveil Groundbreaking Automated Driving System with Jointly Developed Software Stack - "
+   }
+  ]
+ },
+ {
+  "id": "q09",
+  "split": "test",
+  "kind": "same words",
+  "question": "Which BMW EVs were recalled because of the battery?",
+  "answers": [
+   {
+    "article_id": "be3d56e926d5",
+    "title": "BMW Recalls Four EV Models for Potential Loss of Drive Power - Car and Driver"
+   },
+   {
+    "article_id": "2ced4263f85e",
+    "title": "BMW Recalls EVs Over Power Loss - Kelley Blue Book"
+   },
+   {
+    "article_id": "59c0f73b9cd3",
+    "title": "Park It Outside: 2022-2023 BMW iX and i4 Recalled Over Battery Fire Risk - MotorTrend"
+   },
+   {
+    "article_id": "58f886c2679a",
+    "title": "BMW Recalls Certain i4, i7, iX Electric Vehicles Over Battery Issue - autoevolution"
+   },
+   {
+    "article_id": "f92c2a1fd019",
+    "title": "BMW iX, i4, and i7 Recalled in U.S. Over Risk of Battery Failure and Power Loss - bmwblog"
+   },
+   {
+    "article_id": "496c5b2063ed",
+    "title": "BMW to Recall 14,086 iX, i4, and i7 EVs over High-Voltage-Battery Issue - Car and Driver"
+   }
+  ]
+ },
+ {
+  "id": "q10",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which cars should not be kept in the garage because they could burn?",
+  "answers": [
+   {
+    "article_id": "59c0f73b9cd3",
+    "title": "Park It Outside: 2022-2023 BMW iX and i4 Recalled Over Battery Fire Risk - MotorTrend"
+   }
+  ]
+ },
+ {
+  "id": "q11",
+  "split": "test",
+  "kind": "other words",
+  "question": "How many vehicles had to go back to the workshop because of the high-voltage pack?",
+  "answers": [
+   {
+    "article_id": "496c5b2063ed",
+    "title": "BMW to Recall 14,086 iX, i4, and i7 EVs over High-Voltage-Battery Issue - Car and Driver"
+   }
+  ]
+ },
+ {
+  "id": "q12",
+  "split": "tune",
+  "kind": "same words",
+  "question": "What automotive margin does BMW now expect for 2026?",
+  "answers": [
+   {
+    "article_id": "92cfb7e1dcce",
+    "title": "BMW tumbles after forecasting margin as low as 1%"
+   },
+   {
+    "article_id": "210131b47920",
+    "title": "BMW slashes profit forecast as China’s EV makers squeeze European carmakers on two fronts"
+   },
+   {
+    "article_id": "b333b6f82312",
+    "title": "BMW cuts profitability outlook to as low as 1% on China slump, Middle East fallout - Automotive News"
+   }
+  ]
+ },
+ {
+  "id": "q13",
+  "split": "tune",
+  "kind": "other words",
+  "question": "How did investors react on the stock market when the outlook was lowered?",
+  "answers": [
+   {
+    "article_id": "92cfb7e1dcce",
+    "title": "BMW tumbles after forecasting margin as low as 1%"
+   },
+   {
+    "article_id": "645edeec2f33",
+    "title": "BMW issues a big profit warning it once again blames on China. The automaker is plotting a major strategy shif"
+   },
+   {
+    "article_id": "0b554ca8345f",
+    "title": "BMW 'on right track', chairman says, as profit warning hits shares - Reuters"
+   },
+   {
+    "article_id": "3691f59ec355",
+    "title": "BMW stock slumps to 5-year low as Iran war and China slowdown spark profit warning - CNBC"
+   },
+   {
+    "article_id": "48bfef4106a4",
+    "title": "BMW Shares Steady After Profit Shock; Is German Base Threatened? - Forbes"
+   },
+   {
+    "article_id": "926d6d3d7715",
+    "title": "BMW shares sink after profit warning highlights China and Iran risk - Reuters"
+   },
+   {
+    "article_id": "97e6489a5f3d",
+    "title": "BMW shares plunge on profit warning tied to China slump - MSN"
+   },
+   {
+    "article_id": "7708667e6ab9",
+    "title": "Shares tumble after BMW warns on profits - Sharecast.com"
+   }
+  ]
+ },
+ {
+  "id": "q14",
+  "split": "test",
+  "kind": "other words",
+  "question": "Are employees losing their positions at the carmaker?",
+  "answers": [
+   {
+    "article_id": "5fb8dcd5cde7",
+    "title": "Sales in China are sluggish; BMW is set to cut 7,700 jobs - IDNFinancials.com"
+   }
+  ]
+ },
+ {
+  "id": "q15",
+  "split": "test",
+  "kind": "other words",
+  "question": "Why did earnings sink to the level of the Covid years?",
+  "answers": [
+   {
+    "article_id": "0063465c6c9b",
+    "title": "BMW profits fall 11.5% to pandemic-era low after tariffs and China slump - Euronews.com"
+   }
+  ]
+ },
+ {
+  "id": "q16",
+  "split": "test",
+  "kind": "same words",
+  "question": "What did BMW say about tariffs and its guidance?",
+  "answers": [
+   {
+    "article_id": "3847d780c99e",
+    "title": "BMW keeps 2026 guidance, shrugs off tariff threat as profit beats expectations - Reuters"
+   },
+   {
+    "article_id": "ee7964d265f5",
+    "title": "BMW Shares Jump After Automaker Reassures on Outlook Amid Tariffs, China Woes - WSJ"
+   },
+   {
+    "article_id": "fbf81c45e1db",
+    "title": "BMW Expects Tariffs, Costs to Drag Earnings Lower - WSJ"
+   },
+   {
+    "article_id": "4ea4a705194c",
+    "title": "BMW’s Profit Slump And EV Shift Tested By Chinese Rivals And Tariffs - Yahoo Finance"
+   }
+  ]
+ },
+ {
+  "id": "q17",
+  "split": "test",
+  "kind": "same words",
+  "question": "Which China-built EVs is BMW ending in Shenyang?",
+  "answers": [
+   {
+    "article_id": "288be542acc4",
+    "title": "BMW Pulls Three China-Built EVs to Make Room for Neue Klasse"
+   }
+  ]
+ },
+ {
+  "id": "q18",
+  "split": "tune",
+  "kind": "same words",
+  "question": "When did BMW build its two millionth electric vehicle?",
+  "answers": [
+   {
+    "article_id": "bba9f3bc58d7",
+    "title": "BMW Reaches 2 Million Electric Vehicles, Focusing More & More On Smart Home Technology"
+   },
+   {
+    "article_id": "38846ff07c9c",
+    "title": "BMW Reaches 2 Million Electric Vehicles, Focusing More & More On Smart Home Technology - CleanTechnica"
+   },
+   {
+    "article_id": "14e7f7b454f2",
+    "title": "BMW Group produces its two-millionth all-electric vehicle - BMW Group"
+   }
+  ]
+ },
+ {
+  "id": "q19",
+  "split": "tune",
+  "kind": "other words",
+  "question": "Which logistics company placed a record order for battery cars in a neighbouring country?",
+  "answers": [
+   {
+    "article_id": "7fc5a1ef4bb5",
+    "title": "BMW Scores Belgium’s Biggest-Ever EV Order: 1,000 Vehicles"
+   }
+  ]
+ },
+ {
+  "id": "q20",
+  "split": "test",
+  "kind": "same words",
+  "question": "What does the new BMW i3 cost in the UK?",
+  "answers": [
+   {
+    "article_id": "e30d846b02b6",
+    "title": "Electric 3 Series: BMW i3 brings 567-mile range for £53k"
+   },
+   {
+    "article_id": "0a3f887c6b1a",
+    "title": "BMW's mega-range electric i3 undercuts the C-Class in the UK - Car Magazine"
+   }
+  ]
+ },
+ {
+  "id": "q21",
+  "split": "test",
+  "kind": "other words",
+  "question": "Why could customers buy the new battery sedan earlier than planned?",
+  "answers": [
+   {
+    "article_id": "8efec974a72f",
+    "title": "BMW i3 50 xDrive Orders Open Months Ahead of Schedule - Tech My Money"
+   },
+   {
+    "article_id": "4a9d1f1f55e0",
+    "title": "Strong Demand Pushes BMW to Launch i3 Orders Months Ahead of Schedule - Electric Cars Report"
+   },
+   {
+    "article_id": "a87aff1a969f",
+    "title": "BMW’s Electric 3 Series Is So Popular That Orders Opened Months Early - Autoblog"
+   },
+   {
+    "article_id": "fa3202c46ea1",
+    "title": "BMW can’t wait: i3 orders open months early as buyers rush in - Electrek"
+   },
+   {
+    "article_id": "cd7be5960bc5",
+    "title": "Early orders open for BMW i3 50 xDrive First Edition - ArenaEV - ArenaEV"
+   },
+   {
+    "article_id": "02c75d416005",
+    "title": "BMW i3 Order Books Open Early After Surprising Demand Pressure - Autoguide.com"
+   },
+   {
+    "article_id": "b26e0612dbe4",
+    "title": "Strong Demand Pushes BMW To Launch The New i3 Earlier Than Planned - Motor1.com"
+   },
+   {
+    "article_id": "7aeeaa1c8d4b",
+    "title": "BMW can’t wait: i3 orders open months early as buyers rush in"
+   }
+  ]
+ },
+ {
+  "id": "q22",
+  "split": "test",
+  "kind": "same words",
+  "question": "Does the new BMW i3 have more range than Tesla?",
+  "answers": [
+   {
+    "article_id": "799133c55382",
+    "title": "BMW's new i3 EV takes on Tesla with 440-mile range - Yahoo Finance"
+   },
+   {
+    "article_id": "e4d48d7c94dc",
+    "title": "BMW i3 Electric Sedan Orders Open Today With 440-Mile Range Lead Over Tesla - Tech Times"
+   },
+   {
+    "article_id": "04a919c29315",
+    "title": "The New BMW i3 Has More Range Than Any Tesla - InsideEVs"
+   }
+  ]
+ },
+ {
+  "id": "q23",
+  "split": "tune",
+  "kind": "same words",
+  "question": "How far did the BMW iX3 drive on a single charge?",
+  "answers": [
+   {
+    "article_id": "2c84a21695ee",
+    "title": "BMW’s new iX3 is a range monster, but the iX5 may push past 500 miles"
+   },
+   {
+    "article_id": "844c85feb0a5",
+    "title": "BMW put the new iX3 through the paces, and it still drove 500 miles on a single charge"
+   },
+   {
+    "article_id": "57e36c8f3e98",
+    "title": "BMW Unveils iX3 SUV: 2025 US Orders and 500-Mile Range - CBT News"
+   },
+   {
+    "article_id": "be5ef3f7030e",
+    "title": "BMW’s New 800-Volt iX3 Achieves Over 500 Miles of Real-World Range in Extreme Testing, Outperforming Tesla Mod"
+   },
+   {
+    "article_id": "b2525b2951ed",
+    "title": "Tesla Model Y vs BMW iX3: from Lowestoft to Land’s End... on one charge? - Top Gear"
+   }
+  ]
+ },
+ {
+  "id": "q24",
+  "split": "test",
+  "kind": "other words",
+  "question": "What plant-based material replaces carbon in the sports sedan?",
+  "answers": [
+   {
+    "article_id": "1fb7410f25e5",
+    "title": "BMW M concept neue klasse brings motorsport cues to the electric era"
+   },
+   {
+    "article_id": "c8a854080aa8",
+    "title": "BMW Tells Us Why The Electric M3 Doesn’t Have Carbon Fiber"
+   }
+  ]
+ },
+ {
+  "id": "q25",
+  "split": "test",
+  "kind": "same words",
+  "question": "Which award did BMW receive for flax fibre components?",
+  "answers": [
+   {
+    "article_id": "e525adb1a3a6",
+    "title": "BMW Group receives prestigious innovation award for components made from flax fibres. - BMW Group"
+   }
+  ]
+ },
+ {
+  "id": "q26",
+  "split": "tune",
+  "kind": "other words",
+  "question": "What went wrong when software answered a customer who wanted to sell a used car back?",
+  "answers": [
+   {
+    "article_id": "6dbbae1e3582",
+    "title": "Dealership revoked offer to buy back customer's BMW, blaming wayward AI chatbot"
+   }
+  ]
+ },
+ {
+  "id": "q27",
+  "split": "test",
+  "kind": "same words",
+  "question": "What do BMW and SOLARWATT offer together?",
+  "answers": [
+   {
+    "article_id": "fd3fb6be5816",
+    "title": "BMW and SOLARWATT present their joint offering for the home network integration of Neue Klasse vehicles at the"
+   }
+  ]
+ },
+ {
+  "id": "q28",
+  "split": "test",
+  "kind": "other words",
+  "question": "Can the car battery supply electricity to my house?",
+  "answers": [
+   {
+    "article_id": "fd3fb6be5816",
+    "title": "BMW and SOLARWATT present their joint offering for the home network integration of Neue Klasse vehicles at the"
+   }
+  ]
+ },
+ {
+  "id": "q29",
+  "split": "tune",
+  "kind": "same words",
+  "question": "Where did BMW M Team WRT finish at Le Mans 2026?",
+  "answers": [
+   {
+    "article_id": "be7f0b060c35",
+    "title": "Toyota Claims its Sixth Win at the 24 Hours of Le Mans"
+   },
+   {
+    "article_id": "b9d216fe20b7",
+    "title": "24h Le Mans: What a race! BMW M Team WRT celebrates BMW M Motorsport’s first overall podium since 1999."
+   },
+   {
+    "article_id": "50998c752ad2",
+    "title": "Le Mans 24h: Toyota beats BMW, Cadillac for first win in four years"
+   }
+  ]
+ },
+ {
+  "id": "q30",
+  "split": "test",
+  "kind": "other words",
+  "question": "What was the first overall podium in the famous endurance race since the nineties?",
+  "answers": [
+   {
+    "article_id": "b9d216fe20b7",
+    "title": "24h Le Mans: What a race! BMW M Team WRT celebrates BMW M Motorsport’s first overall podium since 1999."
+   }
+  ]
+ },
+ {
+  "id": "q31",
+  "split": "test",
+  "kind": "same words",
+  "question": "Who won the FIM EWC race at Spa-Francorchamps?",
+  "answers": [
+   {
+    "article_id": "87e2ace3f920",
+    "title": "FIM EWC: Magnificent victory at Spa-Francorchamps!"
+   }
+  ]
+ },
+ {
+  "id": "q32",
+  "split": "test",
+  "kind": "same words",
+  "question": "How much is BYD investing in European charging?",
+  "answers": [
+   {
+    "article_id": "6d863f450aae",
+    "title": "BYD plans €2B investment in European charging infrastructure"
+   }
+  ]
+ },
+ {
+  "id": "q33",
+  "split": "tune",
+  "kind": "other words",
+  "question": "Which Chinese brand refills a battery in a few minutes?",
+  "answers": [
+   {
+    "article_id": "6d863f450aae",
+    "title": "BYD plans €2B investment in European charging infrastructure"
+   },
+   {
+    "article_id": "133bdfd4754a",
+    "title": "China’s BYD takes on Porsche and BMW with 5-minute ‘flash charging’ - Financial Times"
+   },
+   {
+    "article_id": "3fca19604607",
+    "title": "BYD recharges its batteries (very quickly) to challenge Porsche and BMW. - NeoFeed"
+   },
+   {
+    "article_id": "a1e8249387b6",
+    "title": "BMW Joins Lucid and Nio in Questioning BYD’s Flash Charging Trade-Offs - eletric-vehicles.com"
+   }
+  ]
+ },
+ {
+  "id": "q34",
+  "split": "test",
+  "kind": "other words",
+  "question": "Who doubts that very quick charging is a good idea?",
+  "answers": [
+   {
+    "article_id": "a1e8249387b6",
+    "title": "BMW Joins Lucid and Nio in Questioning BYD’s Flash Charging Trade-Offs - eletric-vehicles.com"
+   }
+  ]
+ },
+ {
+  "id": "q35",
+  "split": "tune",
+  "kind": "same words",
+  "question": "What is Catena-X?",
+  "answers": [
+   {
+    "article_id": "b8fc00415b12",
+    "title": "Catena-X connects digital supply chains. - BMW Group"
+   }
+  ]
+ },
+ {
+  "id": "q36",
+  "split": "test",
+  "kind": "other words",
+  "question": "Who became responsible for transport and parts delivery worldwide?",
+  "answers": [
+   {
+    "article_id": "b5e51cb78039",
+    "title": "Exclusive: Dirk Wiedmann takes charge of BMW's global logistics - Automotive Logistics"
+   }
+  ]
+ },
+ {
+  "id": "q37",
+  "split": "test",
+  "kind": "same words",
+  "question": "Which logistics partner works at BMW's Swindon plant?",
+  "answers": [
+   {
+    "article_id": "714875cd7f93",
+    "title": "GXO Logistics Partners with BMW Group to Enhance Supply Chain Operations at Swindon Manufacturing Plant - Quiv"
+   }
+  ]
+ },
+ {
+  "id": "q38",
+  "split": "tune",
+  "kind": "other words",
+  "question": "How many parts and suppliers does the company have to coordinate?",
+  "answers": [
+   {
+    "article_id": "a0e86e1fa4ac",
+    "title": "How BMW Manages Thousands of Suppliers & 36 Million Parts - Supply Chain Digital"
+   },
+   {
+    "article_id": "101c7ddfa656",
+    "title": "How BMW Creates Order and EVs from 36 Million Components - EV Magazine"
+   },
+   {
+    "article_id": "6e71eed787a1",
+    "title": "How Does BMW Manage US$104bn Spend & Thousands of Suppliers? - Procurement Magazine"
+   }
+  ]
+ },
+ {
+  "id": "q39",
+  "split": "test",
+  "kind": "same words",
+  "question": "How large is the new BMW i Ventures fund for AI startups?",
+  "answers": [
+   {
+    "article_id": "eb0391ae16cc",
+    "title": "BMW i Ventures Announces $300 Million Fund to Back AI Startups Reshaping the Automotive Ecosystem. - BMW Group"
+   }
+  ]
+ },
+ {
+  "id": "q40",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which German software firm got money from the carmaker's venture arm?",
+  "answers": [
+   {
+    "article_id": "0f1c51fb6e06",
+    "title": "BMW i Ventures Announces Investment in German Software Company Ascon Systems. - BMW Group"
+   }
+  ]
+ },
+ {
+  "id": "q41",
+  "split": "tune",
+  "kind": "same words",
+  "question": "Which solid-state battery company did BMW invest in?",
+  "answers": [
+   {
+    "article_id": "651fead5627f",
+    "title": "BMW Group Strengthens Leadership Position in Battery Technology with Investment in Solid-State Innovator Solid"
+   }
+  ]
+ },
+ {
+  "id": "q42",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which partner helps with the high-voltage storage of the electric flagship limousine?",
+  "answers": [
+   {
+    "article_id": "f0c534dadc55",
+    "title": "BMW Group and Rimac Technology cooperate on innovative high-voltage battery for the BMW i7 - BMW Group"
+   }
+  ]
+ },
+ {
+  "id": "q43",
+  "split": "test",
+  "kind": "same words",
+  "question": "How much did BMW sales in India grow in the first quarter?",
+  "answers": [
+   {
+    "article_id": "c5b4177a4f63",
+    "title": "BMW bucks luxury slowdown with 17 percent sales growth in Q1 - Forbes India"
+   },
+   {
+    "article_id": "12f4fe71f9e1",
+    "title": "BMW beats slowdown in luxury car market amid EV push, sales surges 17% in Q1 to 4,567 units - The New Indian E"
+   }
+  ]
+ },
+ {
+  "id": "q44",
+  "split": "tune",
+  "kind": "other words",
+  "question": "Which buyers bring the record numbers in India?",
+  "answers": [
+   {
+    "article_id": "652b62d2c615",
+    "title": "First-time luxury buyers power BMW to record sales - Rediff"
+   }
+  ]
+ },
+ {
+  "id": "q45",
+  "split": "test",
+  "kind": "same words",
+  "question": "Who is the partner of BMW TechWorks Romania?",
+  "answers": [
+   {
+    "article_id": "a9173192f1d9",
+    "title": "BMW TechWorks Romania: BMW Group and NTT DATA accelerate digital transformation with new IT hub - BMW Group"
+   }
+  ]
+ },
+ {
+  "id": "q46",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which African team writes programs used around the world?",
+  "answers": [
+   {
+    "article_id": "1ad030138775",
+    "title": "BMW’s SA IT Hub creates software used across 134 countries - TimesLIVE"
+   }
+  ]
+ },
+ {
+  "id": "q47",
+  "split": "tune",
+  "kind": "same words",
+  "question": "What are the superbrains in the Neue Klasse?",
+  "answers": [
+   {
+    "article_id": "e636edd399a6",
+    "title": "Four “Superbrains“ for the Neue Klasse by BMW. - BMW Group"
+   },
+   {
+    "article_id": "9b49943c9307",
+    "title": "BMW unveils electric cars with \"super brain\" to challenge Chinese rivals - Українські Національні Новини (УНН)"
+   }
+  ]
+ },
+ {
+  "id": "q48",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which display runs across the whole windscreen?",
+  "answers": [
+   {
+    "article_id": "aa94c12747e0",
+    "title": "The BMW Panoramic Vision: New head-up display across the entire width of the windscreen will be in series prod"
+   }
+  ]
+ },
+ {
+  "id": "q49",
+  "split": "test",
+  "kind": "same words",
+  "question": "How many of its own shares does BMW buy back?",
+  "answers": [
+   {
+    "article_id": "9332a85a054b",
+    "title": "BMW AG decides to buy back own shares up to €2 billion from July 2022 to Dec 2023 - BMW Group"
+   }
+  ]
+ },
+ {
+  "id": "q50",
+  "split": "tune",
+  "kind": "other words",
+  "question": "Which off-road maker gets its engines from Munich?",
+  "answers": [
+   {
+    "article_id": "b2d13550da5e",
+    "title": "BMW Group wins major engine-delivery contract from INEOS Automotive Limited - BMW Group"
+   }
+  ]
+ },
+ {
+  "id": "q51",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which electric SUV disappears from American showrooms?",
+  "answers": [
+   {
+    "article_id": "ad6cdc98872b",
+    "title": "BMW Is Pulling the Plug on the IX in the United States After Years of Declining Sales - autoevolution"
+   }
+  ]
+ },
+ {
+  "id": "q52",
+  "split": "test",
+  "kind": "other words",
+  "question": "How quickly do battery cars from Munich lose their value?",
+  "answers": [
+   {
+    "article_id": "2f6ced3dae5f",
+    "title": "BMW EV Depreciation: i4, i5, i7, and iX vs Gas Models - bmwblog"
+   }
+  ]
+ },
+ {
+  "id": "q53",
+  "split": "test",
+  "kind": "same words",
+  "question": "Which EV has the highest owner satisfaction?",
+  "answers": [
+   {
+    "article_id": "5abc73d14cd0",
+    "title": "You Might Hate The BMW iX's Looks, But It Has The Highest Owner Satisfaction Of Any EV - Jalopnik"
+   },
+   {
+    "article_id": "226eded1ed40",
+    "title": "BMW iX Leads in EV Satisfaction - BimmerLife"
+   }
+  ]
+ },
+ {
+  "id": "q54",
+  "split": "tune",
+  "kind": "other words",
+  "question": "Can drivers use the fast chargers of a competitor in America?",
+  "answers": [
+   {
+    "article_id": "cccead453932",
+    "title": "BMW EVs Can Now Access Tesla Superchargers in the US - EVChargingStations.com"
+   }
+  ]
+ },
+ {
+  "id": "q55",
+  "split": "tune",
+  "kind": "same words",
+  "question": "How many powertrains will the new BMW X5 have?",
+  "answers": [
+   {
+    "article_id": "ab2f909c349e",
+    "title": "Why the New 2027 BMW X5 Can Be Gas, Diesel, Hybrid, Electric, or Hydrogen"
+   },
+   {
+    "article_id": "f56af837b80b",
+    "title": "We Drove the 2027 BMW X5 Prototype — Here Is What It Feels Like"
+   },
+   {
+    "article_id": "89683a2c3b24",
+    "title": "G65 BMW X5 – new teasers show Neue Klasse styling; petrol, PHEV and EV outputs revealed before debut"
+   },
+   {
+    "article_id": "966eea350fca",
+    "title": "The 2027 BMW X5 M60e Will Be A Forbidden Fruit In The US"
+   },
+   {
+    "article_id": "bdc9efb3c00b",
+    "title": "New BMW X5 EV Final Test Phase - Five Drive Options - Fuel Cells Works"
+   },
+   {
+    "article_id": "542c7c5a4bc9",
+    "title": "Why the New 2027 BMW X5 Can Be Gas, Diesel, Hybrid, Electric, or Hydrogen - bmwblog"
+   },
+   {
+    "article_id": "c652e59012b7",
+    "title": "Next BMW X5 set to offer petrol, diesel, PHEV, electric or hydrogen power - drive.com.au"
+   },
+   {
+    "article_id": "3bd8a82e7e58",
+    "title": "New 2027 BMW X5 Gets Electric, Hydrogen, and 578 HP iX5 - bmwblog"
+   },
+   {
+    "article_id": "93be62500f89",
+    "title": "2027 BMW X5 Will Launch With 5 Powertrains, Including EV and Hydrogen, Here Are the First Details - autoevolut"
+   }
+  ]
+ },
+ {
+  "id": "q56",
+  "split": "test",
+  "kind": "same words",
+  "question": "When will the new BMW X5 be unveiled?",
+  "answers": [
+   {
+    "article_id": "2a86e295e1a2",
+    "title": "The New BMW X5 Is About to Drop Its Camouflage — Here’s When"
+   }
+  ]
+ },
+ {
+  "id": "q57",
+  "split": "test",
+  "kind": "same words",
+  "question": "How many cars will BMW M launch by 2029?",
+  "answers": [
+   {
+    "article_id": "2b8366ddaa6c",
+    "title": "BMW M Launching 30 Cars By 2029. We Try To Name Them All - bmwblog"
+   }
+  ]
+ },
+ {
+  "id": "q58",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which American muscle car tests a new kind of cell on the road?",
+  "answers": [
+   {
+    "article_id": "3b1cc9f69f9e",
+    "title": "First US road tests for Dodge Charger fitted with solid-state batteries"
+   }
+  ]
+ },
+ {
+  "id": "q59",
+  "split": "tune",
+  "kind": "same words",
+  "question": "What did Hyundai pay for the rest of Boston Dynamics?",
+  "answers": [
+   {
+    "article_id": "ec8ac2d13a4d",
+    "title": "Hyundai buys Boston Dynamics, Atlas humanoid to be used at vehicle plant by 2028"
+   }
+  ]
+ },
+ {
+  "id": "q60",
+  "split": "test",
+  "kind": "other words",
+  "question": "Who took first place worldwide in electric car sales from Elon Musk's company?",
+  "answers": [
+   {
+    "article_id": "25996dfe3e65",
+    "title": "Tesla surrenders global EV sales crown to China’s BYD after second straight annual decline - Automotive News"
+   }
+  ]
+ },
+ {
+  "id": "q61",
+  "split": "test",
+  "kind": "same words",
+  "question": "What is upgraded at BMW's Leipzig plant for the Neue Klasse?",
+  "answers": [
+   {
+    "article_id": "af5078b1a17e",
+    "title": "‘Neue Klasse’ upgrades for BMW’s Leipzig plant - electrive.com"
+   }
+  ]
+ },
+ {
+  "id": "q62",
+  "split": "tune",
+  "kind": "other words",
+  "question": "What can used car batteries do for computing centres?",
+  "answers": [
+   {
+    "article_id": "ca7d4772a5d5",
+    "title": "Old EV Batteries Could Help Solve AI’s Exploding Power Problem"
+   }
+  ]
+ },
+ {
+  "id": "q63",
+  "split": "test",
+  "kind": "same words",
+  "question": "How much CO2 do the Gen6 cells save in the BMW i7 supply chain?",
+  "answers": [
+   {
+    "article_id": "06342d573de1",
+    "title": "BMW i7 Gen6 Cells Cut Supply Chain CO2e by 33 Percent - The EV Report"
+   }
+  ]
+ },
+ {
+  "id": "q64",
+  "split": "test",
+  "kind": "other words",
+  "question": "Which production method prints parts layer by layer?",
+  "answers": [
+   {
+    "article_id": "11b274aa2a7f",
+    "title": "Can 3D Printing Help BMW Increase Supply Chain Efficiency? - Supply Chain Digital"
+   }
+  ]
+ },
+ {
+  "id": "q65",
+  "split": "tune",
+  "kind": "same words",
+  "question": "Where is BMW's largest IT hub in Asia?",
+  "answers": [
+   {
+    "article_id": "bb1b49aefcb1",
+    "title": "BMW establishes largest Asia-based IT R&D hub in Nanjing to drive digital transformation in China - Gasgoo"
+   }
+  ]
+ },
+ {
+  "id": "q66",
+  "split": "test",
+  "kind": "other words",
+  "question": "Why do the German premium brands sell for less in Asia now?",
+  "answers": [
+   {
+    "article_id": "0b15ad5e0d9c",
+    "title": "Prestige cracks: BMW, Benz, Audi slash prices as China’s luxury market turns local - CarNewsChina.com"
+   }
+  ]
+ },
+ {
+  "id": "q67",
+  "split": "test",
+  "kind": "no answer",
+  "question": "What does the chief executive of BMW earn per year?",
+  "answers": []
+ },
+ {
+  "id": "q68",
+  "split": "tune",
+  "kind": "no answer",
+  "question": "How many people work at the BMW plant in Leipzig?",
+  "answers": []
+ },
+ {
+  "id": "q69",
+  "split": "test",
+  "kind": "no answer",
+  "question": "Which football club does BMW sponsor?",
+  "answers": []
+ },
+ {
+  "id": "q70",
+  "split": "test",
+  "kind": "no answer",
+  "question": "Will BMW return to Formula 1?",
+  "answers": []
+ },
+ {
+  "id": "q71",
+  "split": "tune",
+  "kind": "no answer",
+  "question": "How much did BMW pay for Rolls-Royce?",
+  "answers": []
+ },
+ {
+  "id": "q72",
+  "split": "test",
+  "kind": "no answer",
+  "question": "In which year was BMW founded?",
+  "answers": []
+ },
+ {
+  "id": "q73",
+  "split": "test",
+  "kind": "no answer",
+  "question": "How long is the warranty on a BMW battery?",
+  "answers": []
+ },
+ {
+  "id": "q74",
+  "split": "tune",
+  "kind": "no answer",
+  "question": "How much water does the Munich plant use?",
+  "answers": []
+ },
+ {
+  "id": "q75",
+  "split": "test",
+  "kind": "no answer",
+  "question": "What is the starting salary of an engineer at BMW?",
+  "answers": []
+ },
+ {
+  "id": "q76",
+  "split": "test",
+  "kind": "no answer",
+  "question": "How many charging points does IONITY have?",
+  "answers": []
+ },
+ {
+  "id": "q77",
+  "split": "tune",
+  "kind": "no answer",
+  "question": "How do I apply for an apprenticeship at BMW?",
+  "answers": []
+ },
+ {
+  "id": "q78",
+  "split": "test",
+  "kind": "no answer",
+  "question": "How high is the dividend BMW pays per share?",
+  "answers": []
+ },
+ {
+  "id": "q79",
+  "split": "test",
+  "kind": "no answer",
+  "question": "What does car insurance for a BMW i4 cost?",
+  "answers": []
+ },
+ {
+  "id": "q80",
+  "split": "tune",
+  "kind": "no answer",
+  "question": "Which trade union represents BMW workers?",
+  "answers": []
+ },
+ {
+  "id": "q81",
+  "split": "test",
+  "kind": "no answer",
+  "question": "When does the BMW Museum open on Sundays?",
+  "answers": []
+ }
+]
