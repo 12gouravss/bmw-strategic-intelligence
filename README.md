@@ -24,6 +24,8 @@ From 1,826 collected news articles, the agent generates:
 - Opportunities, risks and market trends it found in the news.
 - A competitive analysis and a sentiment view over time.
 
+This repository and the live demo hold a smaller, saved set of about 400 articles, so the dashboard shows a lower number.
+
 The answers are grounded in retrieved sources, not the model's memory, so each
 recommendation can be traced back to the evidence behind it.
 
