@@ -4,6 +4,8 @@ Measure how well each search method finds the right articles.
     python evaluation/evaluate.py            all methods (downloads the two models)
     python evaluation/evaluate.py --keyword  keyword search only, no model needed
 
+On GitHub the methods run on several machines at once (--part), then --join puts them together.
+
 The questions and their expected articles are in questions.json. They were fixed
 before the first run. The "tune" questions are for choosing settings, the "test"
 questions only for the final numbers.
@@ -11,7 +13,6 @@ questions only for the final numbers.
 import argparse
 import json
 import math
-import platform
 import random
 import statistics
 import sys
@@ -111,6 +112,14 @@ def run(questions, methods):
     return rows
 
 
+PARTS = {  # the reranker is slow, so each of its methods gets its own machine
+    "light": ["keyword, split at spaces", "keyword, cleaned words", "meaning (bge-m3)", "both, no reranker"],
+    "old": ["both + reranker, 10 candidates, split at spaces"],
+    "new": ["both + reranker, 10 candidates"],
+    "more": ["both + reranker, 30 candidates"],
+}
+
+
 def summary(rows, split):
     out = {}
     for name in dict.fromkeys(r["method"] for r in rows):
@@ -163,30 +172,43 @@ def table(result):
     return "\n".join(lines)
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--keyword", action="store_true")
-    p.add_argument("--out", default=str(ROOT / "results" / "retrieval.json"))
-    args = p.parse_args()
-
-    chunks = json.loads((ROOT / "data" / "chunks.json").read_text())
-    questions = json.loads((ROOT / "evaluation" / "questions.json").read_text())
-    rows = run(questions, build(chunks, args.keyword))
-    result = {"machine": f"{platform.machine()}, {platform.system()}", "chunks": len(chunks),
-              "tune": summary(rows, "tune"), "test": summary(rows, "test")}
-    if not args.keyword:
-        current, chosen = "both + reranker, 10 candidates, split at spaces", max(
-            (n for n in result["tune"] if "reranker, " in n), key=lambda n: result["tune"][n]["mrr"])
+def finish(rows, chunks, out):
+    result = {"chunks": len(chunks), "tune": summary(rows, "tune"), "test": summary(rows, "test")}
+    current = "both + reranker, 10 candidates, split at spaces"
+    if current in result["test"]:
+        chosen = max((n for n in result["tune"] if n.startswith("both + reranker")),
+                     key=lambda n: result["tune"][n]["mrr"])
         result["chosen_on_tune"] = chosen
         result["comparisons"] = [compare(rows, "keyword, split at spaces", current),
                                  compare(rows, "both, no reranker", chosen),
                                  compare(rows, current, chosen)]
         result["no_answer"] = no_answer(rows, chosen)
     result["rows"] = rows
-    Path(args.out).parent.mkdir(exist_ok=True)
-    Path(args.out).write_text(json.dumps(result, indent=1, ensure_ascii=False))
+    Path(out).parent.mkdir(exist_ok=True)
+    Path(out).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
     print(table(result))
-    print(json.dumps({k: v for k, v in result.items() if k not in ("rows", "test")}, indent=1))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--keyword", action="store_true")
+    p.add_argument("--part", choices=PARTS)
+    p.add_argument("--join", nargs="+", metavar="FILE")
+    p.add_argument("--out", default=str(ROOT / "results" / "retrieval.json"))
+    args = p.parse_args()
+
+    chunks = json.loads((ROOT / "data" / "chunks.json").read_text())
+    questions = json.loads((ROOT / "evaluation" / "questions.json").read_text())
+    if args.join:
+        order = [m for names in PARTS.values() for m in names]
+        rows = [r for f in args.join for r in json.loads(Path(f).read_text())["rows"]]
+        rows.sort(key=lambda r: (order.index(r["method"]), r["id"]))
+    else:
+        methods = build(chunks, args.keyword)
+        if args.part:
+            methods = {n: methods[n] for n in PARTS[args.part]}
+        rows = run(questions, methods)
+    finish(rows, chunks, args.out)
 
 
 if __name__ == "__main__":
