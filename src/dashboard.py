@@ -266,8 +266,8 @@ def run_agent_display(goal):
     if not goal.strip():
         return "Please enter a strategic goal.", "", ""
 
-    from src.agent_core import run_reflexive_agent
-    trace = run_reflexive_agent(goal, verbose=False)
+    from src.agent_team import run_team
+    trace = run_team(goal)
 
     reasoning_md = "## Agent Reasoning Process\n\n"
     reasoning_md += f"**Goal:** {trace['goal']}\n\n"

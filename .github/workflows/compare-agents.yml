@@ -1,0 +1,66 @@
+name: Compare the single agent and the team
+
+# Started by hand. Uses a small model, because these computers have no graphics card.
+on:
+  workflow_dispatch:
+
+env:
+  LLM_MODEL: qwen2.5:3b
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        who: [single, team]
+        question: [0, 1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Start the model
+        env:
+          OLLAMA_NUM_PARALLEL: "4"
+          OLLAMA_CONTEXT_LENGTH: "8192"
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          sleep 5; ollama pull $LLM_MODEL
+      - run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Build the search index
+        run: |
+          python -c "
+          from src.process import *
+          c = json.load(open('data/chunks.json')); store_in_lancedb(c, embed_chunks(c))"
+      - run: python evaluation/compare_agents.py --who ${{ matrix.who }} --question ${{ matrix.question }} --out part/${{ matrix.who }}-${{ matrix.question }}.json
+      - run: python -m src.tracing
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.who }}-${{ matrix.question }}
+          path: part/
+
+  join:
+    needs: run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - run: python3 evaluation/compare_agents.py --join parts/*.json
+      - name: Save the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/agents.json
+          git diff --cached --quiet || git commit -m "Compare the single agent and the team"
+          git pull --rebase origin main && git push

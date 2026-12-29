@@ -26,9 +26,10 @@ def agent(monkeypatch, tmp_path):
 
     chunk = {"id": "1", "title": "BMW cuts forecast", "text": "x", "source": "s", "url": "u"}
     monkeypatch.setitem(sys.modules, "ollama", types.SimpleNamespace(chat=chat))
-    monkeypatch.setitem(sys.modules, "src.retrieve", types.SimpleNamespace(
-        retrieve=lambda *a, **k: [chunk], format_context=lambda c: "evidence"))
     from src import agent_core, tracing
+    from src.tools import search_tool
+    monkeypatch.setattr(search_tool, "retrieve", lambda *a, **k: [chunk])
+    monkeypatch.setattr(search_tool, "format_context", lambda c: "evidence")
     monkeypatch.setattr(tracing, "FOLDER", tmp_path)
     return agent_core, tracing, tmp_path
 

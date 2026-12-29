@@ -1,3 +1,4 @@
+import os
 import sys
 sys.path.append(".")
 
@@ -6,7 +7,7 @@ from pathlib import Path
 from collections import defaultdict
 
 DATA_DIR = Path("./data")
-MODEL = "qwen2.5:14b"
+MODEL = os.getenv("LLM_MODEL", "qwen2.5:14b")
 
 
 # Word lists used for fast keyword-based scoring

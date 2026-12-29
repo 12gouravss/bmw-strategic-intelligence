@@ -1,3 +1,4 @@
+import os
 import sys
 sys.path.append(".")
 
@@ -6,7 +7,7 @@ import re
 import ollama
 from src.retrieve import retrieve, format_context
 
-MODEL = "qwen2.5:14b"
+MODEL = os.getenv("LLM_MODEL", "qwen2.5:14b")
 
 
 # Send a question + retrieved context to the LLM, return a text answer [heart of RAG - the model answers from the evidence rather than its memory.]

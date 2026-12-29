@@ -3,6 +3,7 @@ Analysis Tools — specialized analyzers the agent can call.
 Each takes evidence context and produces structured analysis of
 risks, opportunities, or trends. These are tools BEYOND simple LLM calls.
 """
+import os
 import sys
 sys.path.append(".")
 
@@ -11,7 +12,7 @@ import re
 
 from src.tracing import traced_chat
 
-MODEL = "qwen2.5:14b"
+MODEL = os.getenv("LLM_MODEL", "qwen2.5:14b")
 
 
 def _ask_json(prompt, context, step="analyse"):

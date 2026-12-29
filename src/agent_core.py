@@ -11,6 +11,7 @@ Signature capabilities:
   2. Self-validation: every recommendation is checked against evidence and
      flagged if unsupported, rather than presented as fact.
 """
+import os
 import sys
 sys.path.append(".")
 
@@ -27,7 +28,7 @@ from src.tools.validation_tool import (
     validate_recommendation_tool, assess_confidence_tool, contrarian_tool
 )
 
-MODEL = "qwen2.5:14b"
+MODEL = os.getenv("LLM_MODEL", "qwen2.5:14b")
 CONFIDENCE_THRESHOLD = 70   # below this, the agent re-plans and searches again
 MAX_RESEARCH_ROUNDS = 2     # safety cap on re-planning loops
 

@@ -10,6 +10,7 @@ same steps also go to any tool that reads OpenTelemetry, such as Langfuse or Jae
 import json
 import os
 import sys
+import threading
 import time
 from contextlib import contextmanager
 from datetime import datetime
@@ -25,9 +26,14 @@ FOLDER = Path(os.getenv("TRACE_DIR", "traces"))
 
 
 class FileExporter(SpanExporter):
-    """One line per finished step."""
+    """One line per finished step. Steps can finish at the same time, so they take turns to write."""
+    turn = threading.Lock()
 
     def export(self, spans):
+        with self.turn:
+            return self._write(spans)
+
+    def _write(self, spans):
         FOLDER.mkdir(parents=True, exist_ok=True)
         for s in spans:
             first = datetime.fromtimestamp(s.start_time / 1e9)

@@ -4,6 +4,7 @@ Cross-checks each recommendation against the gathered evidence and
 flags any that are not well-supported. This is the agent validating
 its own output before presenting — a key 'reflexive' capability.
 """
+import os
 import sys
 sys.path.append(".")
 
@@ -12,7 +13,7 @@ import re
 
 from src.tracing import traced_chat
 
-MODEL = "qwen2.5:14b"
+MODEL = os.getenv("LLM_MODEL", "qwen2.5:14b")
 
 VALIDATION_TOOL = {
     "name": "validate_recommendation",
