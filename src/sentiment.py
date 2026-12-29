@@ -2,7 +2,6 @@ import sys
 sys.path.append(".")
 
 import json
-import ollama
 from pathlib import Path
 from collections import defaultdict
 
@@ -112,6 +111,7 @@ def compare_official_vs_independent():
 
 # Stage 4: Qualitative sentiment summary using the LLM
 def sentiment_summary():
+    import ollama
     from src.retrieve import retrieve, format_context
     chunks = retrieve("BMW sentiment public opinion brand perception news", top_k=10, rerank_top=5)
     context = format_context(chunks)
