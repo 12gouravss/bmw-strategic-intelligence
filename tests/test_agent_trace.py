@@ -65,3 +65,30 @@ def test_a_failed_step_is_marked(agent):
         with tracing.step("search"):
             raise ValueError("no database")
     assert "FAILED" in tracing.show(next(folder.glob("*.jsonl")))
+
+
+def test_steps_reach_an_opentelemetry_receiver(tmp_path):
+    """Langfuse and Jaeger take the same request."""
+    import os
+    import subprocess
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    seen = []
+
+    class Receiver(BaseHTTPRequestHandler):
+        def do_POST(self):
+            seen.append((self.path, self.rfile.read(int(self.headers["content-length"]))))
+            self.send_response(200)
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Receiver)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    code = "from src import tracing\nwith tracing.step('agent run'): pass\ntracing._provider.force_flush()"
+    env = {**os.environ, "OTEL_EXPORTER_OTLP_ENDPOINT": f"http://127.0.0.1:{server.server_port}",
+           "NO_PROXY": "127.0.0.1", "TRACE_DIR": str(tmp_path)}
+    subprocess.run([sys.executable, "-c", code], env=env, check=True, timeout=30)
+    server.shutdown()
+    assert seen and seen[0][0] == "/v1/traces" and b"agent run" in seen[0][1]

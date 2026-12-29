@@ -7,6 +7,7 @@ on:
 jobs:
   measure:
     strategy:
+      fail-fast: false
       matrix:
         part: [light, old, new, more]
     runs-on: ubuntu-latest

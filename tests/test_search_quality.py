@@ -38,3 +38,20 @@ def test_keyword_search_does_not_get_worse():
         return evaluate.summary(rows, "test")["m"]["mrr"]
     assert mrr(clean_words) >= 0.60
     assert mrr(clean_words) > mrr(plain_words)
+
+
+def test_parts_can_be_joined(tmp_path):
+    """Each machine writes its own part. All parts together give the comparisons."""
+    names = [n for part in evaluate.PARTS.values() for n in part]
+    index = KeywordIndex(CHUNKS)
+    files = []
+    for name in names:
+        rows = evaluate.run(QUESTIONS, {name: lambda q: (index.search(q), len(q))})
+        files.append(tmp_path / f"{len(files)}.json")
+        evaluate.finish(rows, CHUNKS, files[-1])
+        assert "comparisons" not in json.loads(files[-1].read_text())
+    rows = [r for f in files for r in json.loads(f.read_text())["rows"]]
+    evaluate.finish(rows, CHUNKS, tmp_path / "all.json")
+    result = json.loads((tmp_path / "all.json").read_text())
+    assert result["comparisons"][2]["mrr"] == 0
+    assert 0 <= result["no_answer"]["unanswerable_refused"] <= 1

@@ -175,7 +175,7 @@ def table(result):
 def finish(rows, chunks, out):
     result = {"chunks": len(chunks), "tune": summary(rows, "tune"), "test": summary(rows, "test")}
     current = "both + reranker, 10 candidates, split at spaces"
-    if current in result["test"]:
+    if len(result["test"]) == sum(map(len, PARTS.values())):  # every method was measured
         chosen = max((n for n in result["tune"] if n.startswith("both + reranker")),
                      key=lambda n: result["tune"][n]["mrr"])
         result["chosen_on_tune"] = chosen
