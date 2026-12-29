@@ -190,6 +190,34 @@ This was measured before the search became simpler. The 14B model has other time
 
 The records follow the OpenTelemetry standard. Set `OTEL_EXPORTER_OTLP_ENDPOINT` to send them to a tool such as Langfuse or Jaeger.
 
+## A team instead of one agent
+
+The strategy question goes to a small team, built with LangGraph and LangChain (`src/agent_team.py`):
+
+```
+planner → researchers → risks | opportunities | trends → judge → writer → checkers → result
+              ↑                                            |        ↑          |
+              └───────── something is missing ─────────────┘        └ rejected ┘
+```
+
+- Researchers, analysts and checkers can work at the same time.
+- If a checker finds no evidence for a recommendation, the writer gets it back once, with the reason. The new version only
+  replaces the old one if the evidence supports it better. Otherwise the old one stays and is marked as unsupported.
+- The tests run the whole team with a stand-in for the model. One of them only passes if the three analysts really work at the same time.
+
+I compared the team with the earlier single agent on three questions, with Qwen2.5 3B on computers without a graphics card:
+
+| Question | Single agent | Team |
+| --- | --- | --- |
+| China | 4.0 min, 1 round | 12.4 min, 2 rounds |
+| New electric cars | 8.8 min, 1 round | 7.0 min, 1 round |
+| Hydrogen | 7.6 min, 2 rounds | 11.6 min, 2 rounds |
+
+So the team was not faster there: the processor is already busy with one model call, and four at once slow each other down.
+It should help where the model runs on a graphics card or a server, which I have not measured.
+The small model also accepted all 18 recommendations, so it is too kind as a checker, and the rewriting only ran in the tests.
+All numbers are in `results/agents.json`.
+
 ## Results
 
 | Metric | Value |
