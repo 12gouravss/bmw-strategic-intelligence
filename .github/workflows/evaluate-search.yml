@@ -5,7 +5,10 @@ on:
   workflow_dispatch:
 
 jobs:
-  evaluate:
+  measure:
+    strategy:
+      matrix:
+        part: [light, old, new, more]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -16,8 +19,32 @@ jobs:
       - run: |
           pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install "sentence-transformers==4.1.0" "transformers<5" "rank-bm25==0.2.2"
-      - run: python evaluation/evaluate.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: python evaluation/evaluate.py --part ${{ matrix.part }} --out part/${{ matrix.part }}.json
       - uses: actions/upload-artifact@v4
         with:
-          name: retrieval
-          path: results/retrieval.json
+          name: part-${{ matrix.part }}
+          path: part/
+
+  join:
+    needs: measure
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "rank-bm25==0.2.2"
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          merge-multiple: true
+      - run: python evaluation/evaluate.py --join parts/*.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/retrieval.json
+          git diff --cached --quiet || git commit -m "Update the search results"
+          git pull --rebase origin main && git push

@@ -3,6 +3,7 @@ on: { push: { branches: [ try-agent ] } }
 jobs:
   run:
     strategy: { fail-fast: false, matrix: { model: [ "qwen2.5:3b", "qwen2.5:14b" ] } }
+    permissions: { contents: write }
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -22,5 +23,6 @@ jobs:
           python -m src.agent_core
           python -m src.tracing
       - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: "trace-${{ strategy.job-index }}", path: traces/ }
+        run: |
+          git config user.name x; git config user.email x@users.noreply.github.com
+          git checkout --orphan trace-${{ strategy.job-index }}; git rm -rqf --cached .; git add -f traces; git commit -qm trace; git push -f origin HEAD
