@@ -208,10 +208,14 @@ It learned from 2,948 sentences of the public Financial PhraseBank. 420 others c
 | --- | --- | --- |
 | Counting words (before) | 0.42 | 0.43 |
 | TF-IDF and logistic regression | 0.78 | 0.50 |
-| **Small language model with LoRA** | 0.85 | 0.70 |
+| **Small language model with LoRA** (SmolLM2 135M) | 0.85 | 0.70 |
+| Larger model with LoRA (Qwen2.5 0.5B) | 0.89 | 0.80 |
 
 F1 counts bad, neutral and good news equally. With 93 headlines it can be off by about 0.1.
-The labels of these headlines are a first draft and still need a check by a second person.
+I went through the labels of these headlines once. A second person has not checked them yet.
+
+The larger model is better, but needs three times as long per text and 74 minutes of training. The project uses the small one,
+and `tone/models/` holds both.
 
 - Of the 43 headlines that were really good or bad news, the word list got 8 right and the trained model 32.
 - It still makes typical mistakes. News about technology often sounds good to it, and it does not always understand who is meant:
