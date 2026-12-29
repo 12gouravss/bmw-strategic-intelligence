@@ -1,0 +1,26 @@
+name: Try the agent
+on: { push: { branches: [ try-agent ] } }
+jobs:
+  run:
+    strategy: { fail-fast: false, matrix: { model: [ "qwen2.5:3b", "qwen2.5:14b" ] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          curl -fsSL https://ollama.com/install.sh | sh
+          sleep 5; ollama pull ${{ matrix.model }}
+          sed -i 's/qwen2.5:14b/${{ matrix.model }}/' src/agent_core.py src/tools/*.py
+      - run: |
+          python -c "
+          from src.process import *
+          c=json.load(open('data/chunks.json')); store_in_lancedb(c, embed_chunks(c))"
+          python -m src.agent_core
+          python -m src.tracing
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "trace-${{ strategy.job-index }}", path: traces/ }
