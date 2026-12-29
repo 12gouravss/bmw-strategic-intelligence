@@ -5,11 +5,11 @@
 
 **Live demo:** https://gouravss-bmw-strategic-intelligence.hf.space/
 
-An AI agent that reads live news about the BMW Group, analyses it, and produces
-evidence-based recommendations for the question a strategy team actually asks:
+Nobody has time to read thousands of news articles about one company. This agent reads
+news about the BMW Group and tries to answer one question:
 *"If you were the CEO today, what would you do next, and why?"*
 
-Everything runs on open-source models and local inference, with no paid LLM API.
+It runs on local open-source models, so there is no paid LLM API.
 
 ## Demo
 
@@ -26,8 +26,8 @@ From 1,826 collected news articles, the agent generates:
 
 This repository and the live demo hold a smaller, saved set of about 400 articles, so the dashboard shows a lower number.
 
-The answers are grounded in retrieved sources, not the model's memory, so each
-recommendation can be traced back to the evidence behind it.
+The agent answers from the articles it found, so you can open the sources behind each
+recommendation and check them.
 
 ## Running it
 
@@ -65,17 +65,17 @@ NEWSAPI_KEY=your_key_here
 
 The pipeline runs in four stages, then the agent sits on top of them.
 
-1. **Collect** (`collect.py`) — pulls articles from NewsAPI, Google News RSS,
+1. **Collect** (`collect.py`): pulls articles from NewsAPI, Google News RSS,
    the BMW site, industry RSS feeds and GDELT.
-2. **Process** (`process.py`) — cleans the text, splits it into 50-word chunks,
+2. **Process** (`process.py`): cleans the text, splits it into 50-word chunks,
    and removes near-duplicates (chunks more than 92% similar are dropped). 1,826
    articles become about 2,001 unique chunks.
-3. **Retrieve** (`retrieve.py`) — embeds the chunks with bge-m3 into a LanceDB
+3. **Retrieve** (`retrieve.py`): embeds the chunks with bge-m3 into a LanceDB
    store and searches by meaning. A longer chain is also built in: BM25 keyword
    search and vector search, combined with Reciprocal Rank Fusion, then reranked
    with a cross-encoder (bge-reranker-v2-m3). I measured both, see
    [How good is the search?](#how-good-is-the-search)
-4. **Analyse** (`analyze.py`, `sentiment.py`) — a retrieval-augmented generation
+4. **Analyse** (`analyze.py`, `sentiment.py`): a retrieval-augmented generation
    step asks Qwen 2.5 14B to turn the retrieved evidence into opportunities,
    risks, trends and recommendations, with a lexicon-based sentiment score.
 
@@ -300,14 +300,14 @@ A sample of what the agent produced on the collected news:
 
 ## From prototype to service (API, Docker, CI/CD, AWS)
 
-The agent above is the prototype. It is also packaged as a deployable service so it can run as production software, not just a notebook.
+The agent above was my prototype. I also packaged it as a service, so that other software can use it.
 
-- **API** — a FastAPI app (`api/`) exposes the results and the ask flow over HTTP: `/health`, `/analysis`, `/analysis/{section}` and `POST /ask`.
-- **Pluggable model backend** — the `LLM_BACKEND` environment variable selects `mock` (no model, used in the cloud and in tests), `ollama` (the local Qwen 2.5 14B) or `openai` (a hosted API). The same code runs cheaply in the cloud or at full power locally.
-- **Docker** — `Dockerfile` builds a small image that runs the API the same way everywhere.
-- **CI** — GitHub Actions (`.github/workflows/ci.yml`) runs the tests and builds the image on every push.
-- **Experiment tracking** — `scripts/track_experiment.py` logs retrieval runs (parameters and metrics) to MLflow.
-- **Deployment** — the deploy workflow pushes the image to Amazon ECR and AWS App Runner serves it. See `DEPLOYMENT.md`.
+- **API:** a FastAPI app (`api/`) exposes the results and the ask flow over HTTP: `/health`, `/analysis`, `/analysis/{section}` and `POST /ask`.
+- **Choice of model:** the `LLM_BACKEND` environment variable selects `mock` (no model, used in the cloud and in tests), `ollama` (the local Qwen 2.5 14B) or `openai` (a hosted API). So the same code can run cheaply in the cloud or with the full model on my computer.
+- **Docker:** `Dockerfile` builds a small image that runs the API the same way everywhere.
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs the tests and builds the image on every push.
+- **Experiment tracking:** `scripts/track_experiment.py` logs retrieval runs (parameters and metrics) to MLflow.
+- **Deployment:** the deploy workflow pushes the image to Amazon ECR and AWS App Runner serves it. See `DEPLOYMENT.md`.
 
 ```
 pip install -r requirements-api.txt
